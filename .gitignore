@@ -1,0 +1,35 @@
+# Secrets & local configs
+.env
+.env.*
+!.env.example
+
+# SQLite databases and WAL/SHM journal files
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+
+# Local traces & runtime artifacts
+local-runs/
+runs/
+artifacts/
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db

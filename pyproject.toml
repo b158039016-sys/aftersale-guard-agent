@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aftersale-guard"
+version = "0.1.0"
+description = "Controlled after-sales refund diagnosis and ledger execution agent (P0)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "jieba>=0.42",
+    "numpy>=1.26",
+    "httpx>=0.27",
+    "fastapi>=0.115",
+    "langgraph>=0.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v"
