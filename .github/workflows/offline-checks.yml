@@ -1,0 +1,30 @@
+name: Offline checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - name: Install dependencies
+        run: python -m pip install -e '.[dev]'
+      - name: Run offline tests
+        run: env -u DASHSCOPE_API_KEY python -m pytest -q
+      - name: Replay RAG evaluation
+        run: env -u DASHSCOPE_API_KEY python scripts/run_rag_eval.py
+      - name: Replay structured topic evaluation
+        run: |
+          env -u DASHSCOPE_API_KEY python scripts/eval_structured_topic_routing.py --mode model_strict
+          env -u DASHSCOPE_API_KEY python scripts/eval_structured_topic_routing.py --mode rule_only
