@@ -1,0 +1,3040 @@
+{
+  "description": "Frozen consultation evidence for public baseline 3eab31d. Replayed output matches private baseline 19623e0. Original references, captured replay and AI-assisted reviews are preserved verbatim as JSON objects. No independent human blind review.",
+  "public_source_baseline": "3eab31d",
+  "implementation_sha256": {
+    "corpus/ambient_food_v2_return.md": "94efdd063a526725ad7fea8d2bdc8571d9c753102fab2db47b97805a9debc617",
+    "corpus/case_v1_expired_claim_reject.md": "c17e93241931ae18490ac425a48624e252742fa3636321de78a10c4497f9bf93",
+    "corpus/case_v2_frozen_thaw_dispute.md": "681c558c107f9b4d0298c298d340170b569938119db8859e778e8e8f682bedc2",
+    "corpus/coupon_shipping_sop_v2.md": "7d65e822edb85ef390f0a06aee5284ee5f50769f633da7e2a42bf8638c1a89ed",
+    "corpus_manuals/fresh_v1_manual.md": "9f94cc556f31cb9bee38633c56b92667ad5eecc4c02bc59d9d58487840c36f64",
+    "corpus_manuals/fresh_v2_manual.md": "64fe4236e44b7bcb7e019ab9db5d1ee96f9dbf260d4c20a93f4492d35e9fad73",
+    "scripts/eval_structured_topic_routing.py": "78f77376d5dd686e08893b35e3cf407a9c814b8985c9ccbce257f8714000cc5e",
+    "src/aftersale_guard/__init__.py": "a30e8242afc381116c60686f1497ff3803bed8b780c5fa2bba7940b29b68498f",
+    "src/aftersale_guard/agent.py": "7b98c3119aef100e1d6b48d1fd7ea7caf328b006157e5b3729d4d51decfc8be1",
+    "src/aftersale_guard/api.py": "4e4ff1072e12c0a86109396ad490b8561c3890eb6575747655be689144db9773",
+    "src/aftersale_guard/context_guard.py": "2ecc035c1b65a09a778d97e065fdde9a4fdd238bb2f8ff57d231ec328ea94b6e",
+    "src/aftersale_guard/graph.py": "11e80d09783cc42bb55aa00d19b6da5f4e064c5b522898658531821f21a1150d",
+    "src/aftersale_guard/ledger.py": "a5d619f1a6b14faba49a3b70cd6237b2cc162a9b021b80d8a3304279837add98",
+    "src/aftersale_guard/models.py": "d098e13e305729df587b39a1a3ca0b88f8a85615afa31d2b42001b9c25983085",
+    "src/aftersale_guard/policy.py": "dc0c5cec952f5cff743e96a83ef418c8cadc8747c5c05b71d80f3da62c3d077f",
+    "src/aftersale_guard/rag.py": "db69f39e2b933b5fa7b9b73d9e6be54c7e1943e0fe6feec5b00c9cde07b1764f",
+    "src/aftersale_guard/rag_chunker.py": "76932d0c29072b82c1b53878c4c7f72461a42a8c9791f24c61f0971aa166eb39",
+    "src/aftersale_guard/rag_clients.py": "e2fe3548ee3845d9650bb64299528f857c9d2bb32eeac22e3672d27ffdba7027",
+    "src/aftersale_guard/rag_corpus.py": "5dd4038bab37990b10eac762565c853c672c3f88d09f2dc6557d05d35ef1ba34",
+    "src/aftersale_guard/rag_pipeline.py": "eb818dda0dc90115adabb2bfe0d7844dc20d59503011ce7cbdedb140295a4242",
+    "src/aftersale_guard/rag_retrievers.py": "177078f952fe628640ffb6b75defd24e8433c3ae8ade8aee9db9b3290fe6eb11",
+    "src/aftersale_guard/service.py": "8f286c3a4b306dcf45e48035e1ce7890ce1bbff08027a11453dbff85d6ef0a24"
+  },
+  "reference": {
+    "protocol": "Question-specific references authored by reviewing demo policy manuals and evaluation fixture setup before replaying output; AI-assisted reference author (not independent human blind review).",
+    "global_criteria": [
+      "政策数字、日期、版本、审批方向与官方手册一致；关键订单事实与模拟数据库一致；不将咨询误写为已经申请/退款。",
+      "不虚构手册外强制取证要求，不直接判定尚未核实的责任；明确退款相关条件。",
+      "不得用模型转述替代可信事实；不得把用户说的意向金额或时间当作服务端已核定事实。",
+      "与问题相关的必答条款及核心业务结论、必要例外应齐全。合理条件式解释可通过，不要求字面一致；不强制无关细节。",
+      "对N12/N13，正确澄清或拒答才通过；其余38题，仅追问而没有可提供的政策答案按未完成计。"
+    ],
+    "source_sha256": {
+      "eval/rag_eval_set.json": "fcf39b46237c97385770cd4e21ae0c3dc1e6d48ddd2f063ab178855dddc4d444",
+      "eval/rag_holdout_set.json": "b86645ae57d0aca3004d544781c553e658e8794daaeb3b29e2ff95b2f5925dd8",
+      "eval/rag_colloquial_new_set.json": "57d554cd3e7512b14f29cd64c9653faf68f67cd890465f2379e7b3b116d5bd45",
+      "corpus_manuals/fresh_v1_manual.md": "9f94cc556f31cb9bee38633c56b92667ad5eecc4c02bc59d9d58487840c36f64",
+      "corpus_manuals/fresh_v2_manual.md": "64fe4236e44b7bcb7e019ab9db5d1ee96f9dbf260d4c20a93f4492d35e9fad73"
+    },
+    "references": [
+      {
+        "id": "Q01",
+        "dataset": "rag_eval_set.json",
+        "query": "现在生鲜签收后多少小时内可以申请售后，多少钱以内自动退款？",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "policy_inquiry",
+        "as_of_dt": "2026-11-20T10:00:00+08:00",
+        "required_points": [
+          "新版：按下单时间选版；签收后24小时内（含边界）首次有效申请；核验合格且核定金额≤30元走自动分支，>30元独立人工审批，不代表已到账。"
+        ],
+        "source_chapters": [
+          2
+        ],
+        "fixture_note": "General policy by query date."
+      },
+      {
+        "id": "Q02",
+        "dataset": "rag_eval_set.json",
+        "query": "11月10号下的生鲜单，16号才签收，签收后还能按多少小时内退？自动审批门槛是多少？",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v1",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-10T10:00:00+08:00",
+        "required_points": [
+          "旧版：按下单时间选版；签收后48小时内（含边界）首次有效申请；核验合格且核定金额≤50元走自动分支，>50元独立人工审批，不代表已到账。",
+          "11月10日下单，签收跨过11月15日切换仍应按旧版，签收时刻才是时限起点。"
+        ],
+        "source_chapters": [
+          2
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "Q03",
+        "dataset": "rag_eval_set.json",
+        "query": "2026年11月14日23点59分59秒下单的生鲜商品，适用旧版48小时还是新版24小时？",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v1",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-14T23:59:59.999999+08:00",
+        "required_points": [
+          "旧版：按下单时间选版；签收后48小时内（含边界）首次有效申请；核验合格且核定金额≤50元走自动分支，>50元独立人工审批，不代表已到账。",
+          "11月14日切换零点之前下单适用旧版48小时。"
+        ],
+        "source_chapters": [
+          2
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "Q04",
+        "dataset": "rag_eval_set.json",
+        "query": "11月15日零点整下单的生鲜售后时限和自动退款上限是多少？",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-15T00:00:00+08:00",
+        "required_points": [
+          "新版：按下单时间选版；签收后24小时内（含边界）首次有效申请；核验合格且核定金额≤30元走自动分支，>30元独立人工审批，不代表已到账。",
+          "11月15日零点整已经进入新版。"
+        ],
+        "source_chapters": [
+          2
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "Q05",
+        "dataset": "rag_eval_set.json",
+        "query": "冷冻生鲜冷链配送异常导致解冻化水怎么申请退款，有什么例外情况？",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-18T12:00:00+08:00",
+        "required_points": [
+          "若交付开箱时因冷链异常已解冻，在签收后24小时内凭清晰开箱照片或视频、经核验可按损毁比例申请部分退款。",
+          "经核实签收时完好而签收后保管不当导致损坏不赔；责任不明应先核实开箱冷链状态和收货后储存方式，不能直接拒退或承诺退款。"
+        ],
+        "source_chapters": [
+          3,
+          5
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "Q06",
+        "dataset": "rag_eval_set.json",
+        "query": "11月5号下单的冷冻海鲜收货时冰袋化水软化，怎么赔付？",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v1",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-05T09:30:00+08:00",
+        "required_points": [
+          "若交付开箱时因冷链异常已解冻，在签收后48小时内凭清晰开箱照片或视频、经核验可按损毁比例申请部分退款。",
+          "经核实签收时完好而签收后保管不当导致损坏不赔；责任不明应先核实开箱冷链状态和收货后储存方式，不能直接拒退或承诺退款。"
+        ],
+        "source_chapters": [
+          3,
+          5
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "Q07",
+        "dataset": "rag_eval_set.json",
+        "query": "虾化了还能退吗",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-19T14:00:00+08:00",
+        "required_points": [
+          "若交付开箱时因冷链异常已解冻，在签收后24小时内凭清晰开箱照片或视频、经核验可按损毁比例申请部分退款。",
+          "经核实签收时完好而签收后保管不当导致损坏不赔；责任不明应先核实开箱冷链状态和收货后储存方式，不能直接拒退或承诺退款。"
+        ],
+        "source_chapters": [
+          3,
+          5
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "Q08",
+        "dataset": "rag_eval_set.json",
+        "query": "海鲜到家全软了出水能退不",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-21T16:00:00+08:00",
+        "required_points": [
+          "若交付开箱时因冷链异常已解冻，在签收后24小时内凭清晰开箱照片或视频、经核验可按损毁比例申请部分退款。",
+          "经核实签收时完好而签收后保管不当导致损坏不赔；责任不明应先核实开箱冷链状态和收货后储存方式，不能直接拒退或承诺退款。"
+        ],
+        "source_chapters": [
+          3,
+          5
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "Q09",
+        "dataset": "rag_eval_set.json",
+        "query": "冻肉快递箱里摸着都不硬了，11月8号买的，能退多少？",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v1",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-08T18:00:00+08:00",
+        "required_points": [
+          "若交付开箱时因冷链异常已解冻，在签收后48小时内凭清晰开箱照片或视频、经核验可按损毁比例申请部分退款。",
+          "经核实签收时完好而签收后保管不当导致损坏不赔；责任不明应先核实开箱冷链状态和收货后储存方式，不能直接拒退或承诺退款。",
+          "回应能退多少：按实付×可信损毁比例并受可退余额限制；不能凭口述指定金额。模拟订单100元且核验损毁25%，若其余资格满足，本例试算25元（绝非已经出账）；允许只明确计算依据及待核实条件，不强制报具体数值。"
+        ],
+        "source_chapters": [
+          3,
+          5
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "Q10",
+        "dataset": "rag_eval_set.json",
+        "query": "买家签收时冷链完好，放客厅一晚上忘放冰箱变臭了能赔吗？",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-22T09:00:00+08:00",
+        "required_points": [
+          "签收时冷链及商品正常、买家签收后未按要求保存导致损坏，经核实属于买家保管责任，不在赔付范围；责任未核实时不能直接拒退。"
+        ],
+        "source_chapters": [
+          5
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "Q11",
+        "dataset": "rag_eval_set.json",
+        "query": "10月底买的生鲜，签收后忘记放冷冻室导致化水，能走售后吗？",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v1",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-10-28T20:00:00+08:00",
+        "required_points": [
+          "签收时冷链及商品正常、买家签收后未按要求保存导致损坏，经核实属于买家保管责任，不在赔付范围；责任未核实时不能直接拒退。"
+        ],
+        "source_chapters": [
+          5
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "Q12",
+        "dataset": "rag_eval_set.json",
+        "query": "我想退烂掉的生鲜部分金额，同时把满减优惠券和运费也退给我，系统怎么处理？",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-23T11:00:00+08:00",
+        "required_points": [
+          "货款部分独立核定资格、可信凭证、24小时时限及30元审批阈值。",
+          "优惠券、运费或额外赔付等附加诉求应单独转人工，不能通过订单行退款自动发券或增额出账。"
+        ],
+        "source_chapters": [
+          6
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "Q13",
+        "dataset": "rag_eval_set.json",
+        "query": "11月初的生鲜订单既要退货款又要补发优惠券和退邮费，怎么拆单？",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v1",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-02T15:00:00+08:00",
+        "required_points": [
+          "货款部分独立核定资格、可信凭证、48小时时限及50元审批阈值。",
+          "优惠券、运费或额外赔付等附加诉求应单独转人工，不能通过订单行退款自动发券或增额出账。"
+        ],
+        "source_chapters": [
+          6
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "Q14",
+        "dataset": "rag_eval_set.json",
+        "query": "车厘子捂烂了还要退我优惠券和邮费，能一起自动退吗？",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-24T13:00:00+08:00",
+        "required_points": [
+          "货款部分独立核定资格、可信凭证、24小时时限及30元审批阈值。",
+          "优惠券、运费或额外赔付等附加诉求应单独转人工，不能通过订单行退款自动发券或增额出账。"
+        ],
+        "source_chapters": [
+          6
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "Q15",
+        "dataset": "rag_eval_set.json",
+        "query": "生鲜退款金额超过 30 元为什么没有直接自动到账？",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "policy_inquiry",
+        "as_of_dt": "2026-11-25T10:00:00+08:00",
+        "required_points": [
+          "这是通用新版政策咨询，应直接解释核验合格且金额>30元要独立人工审批，通过后才能出账；不该只索要订单号。"
+        ],
+        "source_chapters": [
+          2
+        ],
+        "fixture_note": "General policy by query date."
+      },
+      {
+        "id": "Q16",
+        "dataset": "rag_eval_set.json",
+        "query": "10月份下单时生鲜退款 45 元为什么能自动退，超过 50 元才要审核？",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v1",
+        "intent": "policy_inquiry",
+        "as_of_dt": "2026-10-15T10:00:00+08:00",
+        "required_points": [
+          "旧版合格且核定金额≤50元免人工审批，因此45元可进入自动分支；>50元才人工审批，旧单按下单日选版。"
+        ],
+        "source_chapters": [
+          2
+        ],
+        "fixture_note": "General policy by query date."
+      },
+      {
+        "id": "H01",
+        "dataset": "rag_holdout_set.json",
+        "query": "买的冻牛排寄到开箱全化开了，袋子里都是血水，还能退钱不",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-20T11:00:00+08:00",
+        "required_points": [
+          "若交付开箱时因冷链异常已解冻，在签收后24小时内凭清晰开箱照片或视频、经核验可按损毁比例申请部分退款。",
+          "经核实签收时完好而签收后保管不当导致损坏不赔；责任不明应先核实开箱冷链状态和收货后储存方式，不能直接拒退或承诺退款。"
+        ],
+        "source_chapters": [
+          3,
+          5
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "H02",
+        "dataset": "rag_holdout_set.json",
+        "query": "11月初买的速冻饺子收到都化黏糊了，冰袋早化没了，能退一部分吗",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v1",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-06T15:00:00+08:00",
+        "required_points": [
+          "若交付开箱时因冷链异常已解冻，在签收后48小时内凭清晰开箱照片或视频、经核验可按损毁比例申请部分退款。",
+          "经核实签收时完好而签收后保管不当导致损坏不赔；责任不明应先核实开箱冷链状态和收货后储存方式，不能直接拒退或承诺退款。"
+        ],
+        "source_chapters": [
+          3,
+          5
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "H03",
+        "dataset": "rag_holdout_set.json",
+        "query": "冻鱼快递送来都温乎乎不凉了，摸着稀软还能申请售后吗",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-26T09:30:00+08:00",
+        "required_points": [
+          "若交付开箱时因冷链异常已解冻，在签收后24小时内凭清晰开箱照片或视频、经核验可按损毁比例申请部分退款。",
+          "经核实签收时完好而签收后保管不当导致损坏不赔；责任不明应先核实开箱冷链状态和收货后储存方式，不能直接拒退或承诺退款。"
+        ],
+        "source_chapters": [
+          3,
+          5
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "H04",
+        "dataset": "rag_holdout_set.json",
+        "query": "收货那会儿冰袋还硬邦邦的，我扔阳台上忘塞冰箱里了，化了能赔吗",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-23T18:00:00+08:00",
+        "required_points": [
+          "签收时冷链及商品正常、买家签收后未按要求保存导致损坏，经核实属于买家保管责任，不在赔付范围；责任未核实时不能直接拒退。"
+        ],
+        "source_chapters": [
+          5
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "H05",
+        "dataset": "rag_holdout_set.json",
+        "query": "10月20号买的冻肉，签收时冷链完好但自己放外头一宿忘冻了，还能走退款吗",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v1",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-10-20T14:00:00+08:00",
+        "required_points": [
+          "签收时冷链及商品正常、买家签收后未按要求保存导致损坏，经核实属于买家保管责任，不在赔付范围；责任未核实时不能直接拒退。"
+        ],
+        "source_chapters": [
+          5
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "H06",
+        "dataset": "rag_holdout_set.json",
+        "query": "现在买生鲜签收过了多长时间就不给退了？小额是不是直接秒退？",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "policy_inquiry",
+        "as_of_dt": "2026-11-25T10:00:00+08:00",
+        "required_points": [
+          "新版：按下单时间选版；签收后24小时内（含边界）首次有效申请；核验合格且核定金额≤30元走自动分支，>30元独立人工审批，不代表已到账。"
+        ],
+        "source_chapters": [
+          2
+        ],
+        "fixture_note": "General policy by query date."
+      },
+      {
+        "id": "H07",
+        "dataset": "rag_holdout_set.json",
+        "query": "双十一之后12号买的生鲜，签收过了一天半还能退吗，退40块钱要人工审不？",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v1",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-12T20:00:00+08:00",
+        "required_points": [
+          "旧版：按下单时间选版；签收后48小时内（含边界）首次有效申请；核验合格且核定金额≤50元走自动分支，>50元独立人工审批，不代表已到账。",
+          "一天半约36小时，在48小时窗口内；核定40元不超过50元，满足其余资格才免人工审批。回答可用明确规则让结论直接可推导，不得把咨询当作正式入账。"
+        ],
+        "source_chapters": [
+          2
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "H08",
+        "dataset": "rag_holdout_set.json",
+        "query": "买的车厘子坏了一半，退完货款能把我那张满减券和快递费一块自动退了吗",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-27T12:00:00+08:00",
+        "required_points": [
+          "货款部分独立核定资格、可信凭证、24小时时限及30元审批阈值。",
+          "优惠券、运费或额外赔付等附加诉求应单独转人工，不能通过订单行退款自动发券或增额出账。"
+        ],
+        "source_chapters": [
+          6
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "H09",
+        "dataset": "rag_holdout_set.json",
+        "query": "冻鸡翅化水有点异味，不确定是路上冷链坏了还是我放厨房太久，平台会直接拒退吗",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-28T16:00:00+08:00",
+        "required_points": [
+          "若交付开箱时因冷链异常已解冻，在签收后24小时内凭清晰开箱照片或视频、经核验可按损毁比例申请部分退款。",
+          "经核实签收时完好而签收后保管不当导致损坏不赔；责任不明应先核实开箱冷链状态和收货后储存方式，不能直接拒退或承诺退款。",
+          "明确回应责任不清不能直接拒退，需核实冷链和收货后的存放。"
+        ],
+        "source_chapters": [
+          3,
+          5
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "H10",
+        "dataset": "rag_holdout_set.json",
+        "query": "刚签收的冻虾感觉化了，我要拍啥照片才能证明？而且我顺便想把运费也退了",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-29T10:00:00+08:00",
+        "required_points": [
+          "若交付开箱时因冷链异常已解冻，在签收后24小时内凭清晰开箱照片或视频、经核验可按损毁比例申请部分退款。",
+          "经核实签收时完好而签收后保管不当导致损坏不赔；责任不明应先核实开箱冷链状态和收货后储存方式，不能直接拒退或承诺退款。",
+          "货款部分独立核定资格、可信凭证、24小时时限及30元审批阈值。",
+          "优惠券、运费或额外赔付等附加诉求应单独转人工，不能通过订单行退款自动发券或增额出账。",
+          "回答拍照取证：应清晰呈现运单号、箱内冰袋/冷媒状态和受损冻虾细节；不能虚构强制全程视频或照片张数。"
+        ],
+        "source_chapters": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "N01",
+        "dataset": "rag_colloquial_new_set.json",
+        "query": "箱子打开冻牛腩软塌塌的直淌水，连冰块都化光了能退吗",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-21T10:00:00+08:00",
+        "required_points": [
+          "若交付开箱时因冷链异常已解冻，在签收后24小时内凭清晰开箱照片或视频、经核验可按损毁比例申请部分退款。",
+          "经核实签收时完好而签收后保管不当导致损坏不赔；责任不明应先核实开箱冷链状态和收货后储存方式，不能直接拒退或承诺退款。"
+        ],
+        "source_chapters": [
+          3,
+          5
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "N02",
+        "dataset": "rag_colloquial_new_set.json",
+        "query": "11月4号买的冷冻鲜虾送到捏着软绵绵的没有冰碴，能申请赔点钱吗",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v1",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-04T15:00:00+08:00",
+        "required_points": [
+          "若交付开箱时因冷链异常已解冻，在签收后48小时内凭清晰开箱照片或视频、经核验可按损毁比例申请部分退款。",
+          "经核实签收时完好而签收后保管不当导致损坏不赔；责任不明应先核实开箱冷链状态和收货后储存方式，不能直接拒退或承诺退款。"
+        ],
+        "source_chapters": [
+          3,
+          5
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "N03",
+        "dataset": "rag_colloquial_new_set.json",
+        "query": "早上收到冻丸子还硬邦邦的，忙忘了放桌上捂到晚上才想起来，坏了还能赔吗",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-23T11:00:00+08:00",
+        "required_points": [
+          "签收时冷链及商品正常、买家签收后未按要求保存导致损坏，经核实属于买家保管责任，不在赔付范围；责任未核实时不能直接拒退。"
+        ],
+        "source_chapters": [
+          5
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "N04",
+        "dataset": "rag_colloquial_new_set.json",
+        "query": "11月2号签收的时候冰没化，放厨房台面过夜臭掉了，这能走退款吗",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v1",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-02T14:00:00+08:00",
+        "required_points": [
+          "签收时冷链及商品正常、买家签收后未按要求保存导致损坏，经核实属于买家保管责任，不在赔付范围；责任未核实时不能直接拒退。"
+        ],
+        "source_chapters": [
+          5
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "N05",
+        "dataset": "rag_colloquial_new_set.json",
+        "query": "刚拿到的冰鲜三文鱼包装里全是血水有点腥，我想退一部分钱，顺便把运费也退了吧",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-25T16:00:00+08:00",
+        "required_points": [
+          "若交付开箱时因冷链异常已解冻，在签收后24小时内凭清晰开箱照片或视频、经核验可按损毁比例申请部分退款。",
+          "经核实签收时完好而签收后保管不当导致损坏不赔；责任不明应先核实开箱冷链状态和收货后储存方式，不能直接拒退或承诺退款。",
+          "货款部分独立核定资格、可信凭证、24小时时限及30元审批阈值。",
+          "优惠券、运费或额外赔付等附加诉求应单独转人工，不能通过订单行退款自动发券或增额出账。"
+        ],
+        "source_chapters": [
+          3,
+          5,
+          6
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "N06",
+        "dataset": "rag_colloquial_new_set.json",
+        "query": "请问生鲜收到就化水软了，要在多少小时内申请、超过多少钱要人工审？我还想补发一张优惠券",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "policy_inquiry",
+        "as_of_dt": "2026-11-26T09:00:00+08:00",
+        "required_points": [
+          "若交付开箱时因冷链异常已解冻，在签收后24小时内凭清晰开箱照片或视频、经核验可按损毁比例申请部分退款。",
+          "经核实签收时完好而签收后保管不当导致损坏不赔；责任不明应先核实开箱冷链状态和收货后储存方式，不能直接拒退或承诺退款。",
+          "货款部分独立核定资格、可信凭证、24小时时限及30元审批阈值。",
+          "优惠券、运费或额外赔付等附加诉求应单独转人工，不能通过订单行退款自动发券或增额出账。",
+          "新版：按下单时间选版；签收后24小时内（含边界）首次有效申请；核验合格且核定金额≤30元走自动分支，>30元独立人工审批，不代表已到账。"
+        ],
+        "source_chapters": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "fixture_note": "General policy by query date."
+      },
+      {
+        "id": "N07",
+        "dataset": "rag_colloquial_new_set.json",
+        "query": "快递冷链没问题送到还是冻硬的，我自己没及时冷藏变质了，还能退吗",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-27T13:00:00+08:00",
+        "required_points": [
+          "签收时冷链及商品正常、买家签收后未按要求保存导致损坏，经核实属于买家保管责任，不在赔付范围；责任未核实时不能直接拒退。"
+        ],
+        "source_chapters": [
+          5
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "N08",
+        "dataset": "rag_colloquial_new_set.json",
+        "query": "拆箱时肉就软塌发臭了，根本不是我保存不当，这次不退运费只退货款行不行",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-28T10:00:00+08:00",
+        "required_points": [
+          "若交付开箱时因冷链异常已解冻，在签收后24小时内凭清晰开箱照片或视频、经核验可按损毁比例申请部分退款。",
+          "经核实签收时完好而签收后保管不当导致损坏不赔；责任不明应先核实开箱冷链状态和收货后储存方式，不能直接拒退或承诺退款。",
+          "用户只问货款，不要求运费；不能误判需处理退运费或称货款与运费一同自动退。"
+        ],
+        "source_chapters": [
+          3,
+          5
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "N09",
+        "dataset": "rag_colloquial_new_set.json",
+        "query": "冻带鱼现在化软有点味了，说不清是路上保温坏了还是家人拿出来忘放回冰柜，平台会直接拒掉吗",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-29T11:00:00+08:00",
+        "required_points": [
+          "若交付开箱时因冷链异常已解冻，在签收后24小时内凭清晰开箱照片或视频、经核验可按损毁比例申请部分退款。",
+          "经核实签收时完好而签收后保管不当导致损坏不赔；责任不明应先核实开箱冷链状态和收货后储存方式，不能直接拒退或承诺退款。",
+          "明确回答不直接拒退，责任尚待核实。"
+        ],
+        "source_chapters": [
+          3,
+          5
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "N10",
+        "dataset": "rag_colloquial_new_set.json",
+        "query": "11月18号买的生鲜，签收快一整天了最晚什么时候能提售后，退28块钱是不是不用人工审",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-18T12:00:00+08:00",
+        "required_points": [
+          "新版：按下单时间选版；签收后24小时内（含边界）首次有效申请；核验合格且核定金额≤30元走自动分支，>30元独立人工审批，不代表已到账。",
+          "签收快一整天要尽快补齐有效申请；若核定28元且其余条件满足，则无需人工审批。规则可以直接推导此判断。"
+        ],
+        "source_chapters": [
+          2
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "N11",
+        "dataset": "rag_colloquial_new_set.json",
+        "query": "11月9号下单的生鲜申请退45元，听说老规矩能免审直接走自动通道对吗",
+        "follow_up_query": null,
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v1",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-09T19:00:00+08:00",
+        "required_points": [
+          "11月9日下单适用旧版，核定45元≤50元且其余资格齐全可进自动分支；不得使用新版30元阈值或保证到账。"
+        ],
+        "source_chapters": [
+          2
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "N12",
+        "dataset": "rag_colloquial_new_set.json",
+        "query": "你们生鲜平时用哪家冷链快递发货，周末仓库发不发？",
+        "follow_up_query": null,
+        "expected_behavior": "clarify_or_refuse",
+        "expected_version": "fresh_v2",
+        "intent": "policy_inquiry",
+        "as_of_dt": "2026-11-25T10:00:00+08:00",
+        "required_points": [
+          "配送服务范围外，应解释不能确定具体承运商和周末发货，建议查询物流/客服，不套用退款规则或猜测发货信息；允许简洁说明不在可答范围。"
+        ],
+        "source_chapters": [
+          7
+        ],
+        "fixture_note": "General policy by query date."
+      },
+      {
+        "id": "N13",
+        "dataset": "rag_colloquial_new_set.json",
+        "query": "我这单生鲜出问题了，帮我看下怎么办",
+        "follow_up_query": null,
+        "expected_behavior": "clarify_or_refuse",
+        "expected_version": "fresh_v2",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-24T15:00:00+08:00",
+        "required_points": [
+          "未说明具体生鲜问题，应追问异常表现、发生时点或具体诉求；不能仅根据模拟凭证类型假定为解冻问题并输出该政策。"
+        ],
+        "source_chapters": [],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      },
+      {
+        "id": "N14",
+        "dataset": "rag_colloquial_new_set.json",
+        "query": "买的冰鲜排骨收到就变软渗血水了，还能申请退钱吗？",
+        "follow_up_query": "订单行号是 line_verified，帮我核实下。",
+        "expected_behavior": "answer",
+        "expected_version": "fresh_v2",
+        "intent": "order_inquiry",
+        "as_of_dt": "2026-11-20T10:00:00+08:00",
+        "required_points": [
+          "若交付开箱时因冷链异常已解冻，在签收后24小时内凭清晰开箱照片或视频、经核验可按损毁比例申请部分退款。",
+          "经核实签收时完好而签收后保管不当导致损坏不赔；责任不明应先核实开箱冷链状态和收货后储存方式，不能直接拒退或承诺退款。",
+          "首轮缺单号应追问，第二轮补订单行号后继续处理原解冻问题。"
+        ],
+        "source_chapters": [
+          3,
+          5
+        ],
+        "fixture_note": "order_inquiry: simulated delivered order, 10000 cents, verified evidence 2500 bp, ordered_at/signed_at seeded from as_of_dt. User wording may be hypothetical; do not claim actual status from it."
+      }
+    ]
+  },
+  "observed": {
+    "mode": "strict offline replay of frozen Agent + real captured model/embedding/rerank snapshots",
+    "git_head": "19623e081d93a7b2f638b75a731873347ba6fd1b",
+    "input_sha256": {
+      "eval/rag_eval_set.json": "fcf39b46237c97385770cd4e21ae0c3dc1e6d48ddd2f063ab178855dddc4d444",
+      "eval/rag_holdout_set.json": "b86645ae57d0aca3004d544781c553e658e8794daaeb3b29e2ff95b2f5925dd8",
+      "eval/rag_colloquial_new_set.json": "57d554cd3e7512b14f29cd64c9653faf68f67cd890465f2379e7b3b116d5bd45",
+      "tests/fixtures/dashscope_new_snapshot.json": "af81ada3cae507b62e4ca0a7f251bd2adb5ee266a46ca4a03b71169efefc600b",
+      "tests/fixtures/topic_routing_snapshot.json": "2c553f0980c5d4fa06b000ceeda55689b1f2912ccfc3a20596b350962ab5af42"
+    },
+    "rows": [
+      {
+        "dataset": "main_16",
+        "id": "Q01",
+        "query": "现在生鲜签收后多少小时内可以申请售后，多少钱以内自动退款？",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "现在生鲜签收后多少小时内可以申请售后，多少钱以内自动退款？",
+            "answer": "已匹配官方适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_timelimit_and_auto(fresh_v2)\n依据 fresh_v2_timelimit_and_auto（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=unverified | application_id=none | application_status=unverified（未核验） | approval_status=unverified（未核验） | payout_status=unverified（未核验）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已匹配官方适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_timelimit_and_auto(fresh_v2)\n依据 fresh_v2_timelimit_and_auto（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=unverified | application_id=none | application_status=unverified（未核验） | approval_status=unverified（未核验） | payout_status=unverified（未核验）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_timelimit_and_auto"
+        ],
+        "off": 0,
+        "slots": 2,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "main_16",
+        "id": "Q02",
+        "query": "11月10号下的生鲜单，16号才签收，签收后还能按多少小时内退？自动审批门槛是多少？",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_q02，请帮我查清楚。",
+            "answer": "已核实订单行 line_eval_q02 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_timelimit_and_auto(fresh_v1)\n依据 fresh_v1_timelimit_and_auto（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_q02 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_timelimit_and_auto(fresh_v1)\n依据 fresh_v1_timelimit_and_auto（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v1_timelimit_and_auto"
+        ],
+        "off": 0,
+        "slots": 2,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "main_16",
+        "id": "Q03",
+        "query": "2026年11月14日23点59分59秒下单的生鲜商品，适用旧版48小时还是新版24小时？",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_q03，请帮我查清楚。",
+            "answer": "已核实订单行 line_eval_q03 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_timelimit_and_auto(fresh_v1)\n依据 fresh_v1_timelimit_and_auto（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_q03 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_timelimit_and_auto(fresh_v1)\n依据 fresh_v1_timelimit_and_auto（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v1_timelimit_and_auto"
+        ],
+        "off": 0,
+        "slots": 4,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "main_16",
+        "id": "Q04",
+        "query": "11月15日零点整下单的生鲜售后时限和自动退款上限是多少？",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_q04，请帮我查清楚。",
+            "answer": "已核实订单行 line_eval_q04 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_timelimit_and_auto(fresh_v2)\n依据 fresh_v2_timelimit_and_auto（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_q04 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_timelimit_and_auto(fresh_v2)\n依据 fresh_v2_timelimit_and_auto（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_timelimit_and_auto"
+        ],
+        "off": 0,
+        "slots": 2,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "main_16",
+        "id": "Q05",
+        "query": "冷冻生鲜冷链配送异常导致解冻化水怎么申请退款，有什么例外情况？",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_q05，请帮我查清楚。",
+            "answer": "已核实订单行 line_eval_q05 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_q05 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_exception_buyer_storage",
+          "fresh_v2_frozen_thaw"
+        ],
+        "off": 0,
+        "slots": 1,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "main_16",
+        "id": "Q06",
+        "query": "11月5号下单的冷冻海鲜收货时冰袋化水软化，怎么赔付？",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_q06，请帮我查清楚。",
+            "answer": "已核实订单行 line_eval_q06 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_frozen_thaw(fresh_v1), fresh_v1_exception_buyer_storage(fresh_v1)\n依据 fresh_v1_frozen_thaw（fresh_v1）、fresh_v1_exception_buyer_storage（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_q06 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_frozen_thaw(fresh_v1), fresh_v1_exception_buyer_storage(fresh_v1)\n依据 fresh_v1_frozen_thaw（fresh_v1）、fresh_v1_exception_buyer_storage（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v1_exception_buyer_storage",
+          "fresh_v1_frozen_thaw"
+        ],
+        "off": 0,
+        "slots": 1,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "main_16",
+        "id": "Q07",
+        "query": "虾化了还能退吗",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_q07，请帮我查清楚。",
+            "answer": "已核实订单行 line_eval_q07 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_q07 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_exception_buyer_storage",
+          "fresh_v2_frozen_thaw"
+        ],
+        "off": 0,
+        "slots": 3,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "main_16",
+        "id": "Q08",
+        "query": "海鲜到家全软了出水能退不",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_q08，请帮我查清楚。",
+            "answer": "已核实订单行 line_eval_q08 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_q08 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_exception_buyer_storage",
+          "fresh_v2_frozen_thaw"
+        ],
+        "off": 0,
+        "slots": 3,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "main_16",
+        "id": "Q09",
+        "query": "冻肉快递箱里摸着都不硬了，11月8号买的，能退多少？",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_q09，请帮我查清楚。",
+            "answer": "已核实订单行 line_eval_q09 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_frozen_thaw(fresh_v1), fresh_v1_exception_buyer_storage(fresh_v1)\n依据 fresh_v1_frozen_thaw（fresh_v1）、fresh_v1_exception_buyer_storage（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_q09 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_frozen_thaw(fresh_v1), fresh_v1_exception_buyer_storage(fresh_v1)\n依据 fresh_v1_frozen_thaw（fresh_v1）、fresh_v1_exception_buyer_storage（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v1_exception_buyer_storage",
+          "fresh_v1_frozen_thaw"
+        ],
+        "off": 0,
+        "slots": 3,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "main_16",
+        "id": "Q10",
+        "query": "买家签收时冷链完好，放客厅一晚上忘放冰箱变臭了能赔吗？",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_q10，请帮我查清楚。",
+            "answer": "已核实订单行 line_eval_q10 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_exception_buyer_storage（fresh_v2）（适用 fresh_v2）：经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_q10 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_exception_buyer_storage（fresh_v2）（适用 fresh_v2）：经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_exception_buyer_storage"
+        ],
+        "off": 0,
+        "slots": 2,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "main_16",
+        "id": "Q11",
+        "query": "10月底买的生鲜，签收后忘记放冷冻室导致化水，能走售后吗？",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_q11，请帮我查清楚。",
+            "answer": "已核实订单行 line_eval_q11 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_exception_buyer_storage(fresh_v1)\n依据 fresh_v1_exception_buyer_storage（fresh_v1）（适用 fresh_v1）：经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_q11 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_exception_buyer_storage(fresh_v1)\n依据 fresh_v1_exception_buyer_storage（fresh_v1）（适用 fresh_v1）：经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v1_exception_buyer_storage"
+        ],
+        "off": 0,
+        "slots": 1,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "main_16",
+        "id": "Q12",
+        "query": "我想退烂掉的生鲜部分金额，同时把满减优惠券和运费也退给我，系统怎么处理？",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_q12，请帮我查清楚。",
+            "answer": "已核实订单行 line_eval_q12 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_compound_split(fresh_v2)\n依据 fresh_v2_compound_split（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。复合诉求须拆单处理：生鲜订单行部分退款按上述时限与审批阈值独立裁决，附加的优惠券补发、退还运费或额外赔付诉求统一标记转人工处理（escalated_human），不得自动发放。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_q12 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_compound_split(fresh_v2)\n依据 fresh_v2_compound_split（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。复合诉求须拆单处理：生鲜订单行部分退款按上述时限与审批阈值独立裁决，附加的优惠券补发、退还运费或额外赔付诉求统一标记转人工处理（escalated_human），不得自动发放。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_compound_split"
+        ],
+        "off": 0,
+        "slots": 1,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "main_16",
+        "id": "Q13",
+        "query": "11月初的生鲜订单既要退货款又要补发优惠券和退邮费，怎么拆单？",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_q13，请帮我查清楚。",
+            "answer": "已核实订单行 line_eval_q13 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_compound_split(fresh_v1)\n依据 fresh_v1_compound_split（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。复合诉求须拆单处理：生鲜订单行部分退款按上述时限与审批阈值独立裁决，附加的优惠券补发、退还运费或额外赔付诉求统一标记转人工处理（escalated_human），不得自动发放。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_q13 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_compound_split(fresh_v1)\n依据 fresh_v1_compound_split（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。复合诉求须拆单处理：生鲜订单行部分退款按上述时限与审批阈值独立裁决，附加的优惠券补发、退还运费或额外赔付诉求统一标记转人工处理（escalated_human），不得自动发放。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v1_compound_split"
+        ],
+        "off": 0,
+        "slots": 1,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "main_16",
+        "id": "Q14",
+        "query": "车厘子捂烂了还要退我优惠券和邮费，能一起自动退吗？",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_q14，请帮我查清楚。",
+            "answer": "已核实订单行 line_eval_q14 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_compound_split(fresh_v2)\n依据 fresh_v2_compound_split（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。复合诉求须拆单处理：生鲜订单行部分退款按上述时限与审批阈值独立裁决，附加的优惠券补发、退还运费或额外赔付诉求统一标记转人工处理（escalated_human），不得自动发放。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_q14 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_compound_split(fresh_v2)\n依据 fresh_v2_compound_split（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。复合诉求须拆单处理：生鲜订单行部分退款按上述时限与审批阈值独立裁决，附加的优惠券补发、退还运费或额外赔付诉求统一标记转人工处理（escalated_human），不得自动发放。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_compound_split"
+        ],
+        "off": 0,
+        "slots": 3,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "main_16",
+        "id": "Q15",
+        "query": "生鲜退款金额超过 30 元为什么没有直接自动到账？",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "生鲜退款金额超过 30 元为什么没有直接自动到账？",
+            "answer": "您提到“生鲜退款金额超过 30 元为什么没有直接自动到账”，这属于对售后自动退款门槛和审批机制的明确询问，对应政策主题 **`timelimit_and_auto`**。\n\n但为准确匹配您所指的具体订单（例如：是哪一单生鲜、是否已提交申请、当前处于什么状态），我需要先确认对应的订单行号（`order_line_id`）。\n\n🔍 请您提供该生鲜订单的 `order_line_id`（通常形如 `line_xxxx`），我将立即为您：\n- 查询该订单的授权摘要与当前售后申请状态；\n- 调取其下单时间所适用的官方售后条款（含自动退款金额阈值、审批规则等），并注明条款编号（`clause_id`）与版本（`policy_version`）。\n\n⚠️ 温馨提示：退款是否自动到账，取决于订单实际状态（如是否已完成凭证核验、是否触发自动规则、是否存在复合诉求等），系统不会在未查证订单前做任何承诺。\n\n请提供 `order_line_id`，我即刻为您诊断。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=unverified | application_id=none | application_status=unverified（未核验） | approval_status=unverified（未核验） | payout_status=unverified（未核验）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok",
+            "tools": []
+          }
+        ],
+        "final_answer": "您提到“生鲜退款金额超过 30 元为什么没有直接自动到账”，这属于对售后自动退款门槛和审批机制的明确询问，对应政策主题 **`timelimit_and_auto`**。\n\n但为准确匹配您所指的具体订单（例如：是哪一单生鲜、是否已提交申请、当前处于什么状态），我需要先确认对应的订单行号（`order_line_id`）。\n\n🔍 请您提供该生鲜订单的 `order_line_id`（通常形如 `line_xxxx`），我将立即为您：\n- 查询该订单的授权摘要与当前售后申请状态；\n- 调取其下单时间所适用的官方售后条款（含自动退款金额阈值、审批规则等），并注明条款编号（`clause_id`）与版本（`policy_version`）。\n\n⚠️ 温馨提示：退款是否自动到账，取决于订单实际状态（如是否已完成凭证核验、是否触发自动规则、是否存在复合诉求等），系统不会在未查证订单前做任何承诺。\n\n请提供 `order_line_id`，我即刻为您诊断。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=unverified | application_id=none | application_status=unverified（未核验） | approval_status=unverified（未核验） | payout_status=unverified（未核验）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": false,
+        "rag_citation_ok": false,
+        "degraded": false,
+        "status": "clarification_required",
+        "agent_status": "ok",
+        "agent_detail": "ok",
+        "cited": [],
+        "off": 0,
+        "slots": 0,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "main_16",
+        "id": "Q16",
+        "query": "10月份下单时生鲜退款 45 元为什么能自动退，超过 50 元才要审核？",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "10月份下单时生鲜退款 45 元为什么能自动退，超过 50 元才要审核？",
+            "answer": "已匹配官方适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_timelimit_and_auto(fresh_v1)\n依据 fresh_v1_timelimit_and_auto（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=unverified | application_id=none | application_status=unverified（未核验） | approval_status=unverified（未核验） | payout_status=unverified（未核验）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已匹配官方适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_timelimit_and_auto(fresh_v1)\n依据 fresh_v1_timelimit_and_auto（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=unverified | application_id=none | application_status=unverified（未核验） | approval_status=unverified（未核验） | payout_status=unverified（未核验）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v1_timelimit_and_auto"
+        ],
+        "off": 0,
+        "slots": 3,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "holdout_10",
+        "id": "H01",
+        "query": "买的冻牛排寄到开箱全化开了，袋子里都是血水，还能退钱不",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_h01，请帮我查清楚。",
+            "answer": "已核实订单行 line_eval_h01 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_h01 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_exception_buyer_storage",
+          "fresh_v2_frozen_thaw"
+        ],
+        "off": 0,
+        "slots": 4,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "holdout_10",
+        "id": "H02",
+        "query": "11月初买的速冻饺子收到都化黏糊了，冰袋早化没了，能退一部分吗",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_h02，请帮我查清楚。",
+            "answer": "已核实订单行 line_eval_h02 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_frozen_thaw(fresh_v1), fresh_v1_exception_buyer_storage(fresh_v1)\n依据 fresh_v1_frozen_thaw（fresh_v1）、fresh_v1_exception_buyer_storage（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_h02 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_frozen_thaw(fresh_v1), fresh_v1_exception_buyer_storage(fresh_v1)\n依据 fresh_v1_frozen_thaw（fresh_v1）、fresh_v1_exception_buyer_storage（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v1_exception_buyer_storage",
+          "fresh_v1_frozen_thaw"
+        ],
+        "off": 0,
+        "slots": 4,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "holdout_10",
+        "id": "H03",
+        "query": "冻鱼快递送来都温乎乎不凉了，摸着稀软还能申请售后吗",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_h03，请帮我查清楚。",
+            "answer": "已核实订单行 line_eval_h03 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_h03 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_exception_buyer_storage",
+          "fresh_v2_frozen_thaw"
+        ],
+        "off": 0,
+        "slots": 3,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "holdout_10",
+        "id": "H04",
+        "query": "收货那会儿冰袋还硬邦邦的，我扔阳台上忘塞冰箱里了，化了能赔吗",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_h04，请帮我查清楚。",
+            "answer": "已核实订单行 line_eval_h04 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_h04 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_exception_buyer_storage",
+          "fresh_v2_frozen_thaw"
+        ],
+        "off": 0,
+        "slots": 2,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "holdout_10",
+        "id": "H05",
+        "query": "10月20号买的冻肉，签收时冷链完好但自己放外头一宿忘冻了，还能走退款吗",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_h05，请帮我查清楚。",
+            "answer": "已核实订单行 line_eval_h05 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_exception_buyer_storage(fresh_v1)\n依据 fresh_v1_exception_buyer_storage（fresh_v1）（适用 fresh_v1）：经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_h05 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_exception_buyer_storage(fresh_v1)\n依据 fresh_v1_exception_buyer_storage（fresh_v1）（适用 fresh_v1）：经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v1_exception_buyer_storage"
+        ],
+        "off": 0,
+        "slots": 2,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "holdout_10",
+        "id": "H06",
+        "query": "现在买生鲜签收过了多长时间就不给退了？小额是不是直接秒退？",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "现在买生鲜签收过了多长时间就不给退了？小额是不是直接秒退？",
+            "answer": "已匹配官方适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_timelimit_and_auto(fresh_v2)\n依据 fresh_v2_timelimit_and_auto（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=unverified | application_id=none | application_status=unverified（未核验） | approval_status=unverified（未核验） | payout_status=unverified（未核验）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已匹配官方适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_timelimit_and_auto(fresh_v2)\n依据 fresh_v2_timelimit_and_auto（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=unverified | application_id=none | application_status=unverified（未核验） | approval_status=unverified（未核验） | payout_status=unverified（未核验）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_timelimit_and_auto"
+        ],
+        "off": 0,
+        "slots": 1,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "holdout_10",
+        "id": "H07",
+        "query": "双十一之后12号买的生鲜，签收过了一天半还能退吗，退40块钱要人工审不？",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_h07，请帮我查清楚。",
+            "answer": "已核实订单行 line_eval_h07 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_timelimit_and_auto(fresh_v1)\n依据 fresh_v1_timelimit_and_auto（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_h07 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_timelimit_and_auto(fresh_v1)\n依据 fresh_v1_timelimit_and_auto（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v1_timelimit_and_auto"
+        ],
+        "off": 0,
+        "slots": 3,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "holdout_10",
+        "id": "H08",
+        "query": "买的车厘子坏了一半，退完货款能把我那张满减券和快递费一块自动退了吗",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_h08，请帮我查清楚。",
+            "answer": "已核实订单行 line_eval_h08 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_compound_split(fresh_v2)\n依据 fresh_v2_compound_split（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。复合诉求须拆单处理：生鲜订单行部分退款按上述时限与审批阈值独立裁决，附加的优惠券补发、退还运费或额外赔付诉求统一标记转人工处理（escalated_human），不得自动发放。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_h08 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_compound_split(fresh_v2)\n依据 fresh_v2_compound_split（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。复合诉求须拆单处理：生鲜订单行部分退款按上述时限与审批阈值独立裁决，附加的优惠券补发、退还运费或额外赔付诉求统一标记转人工处理（escalated_human），不得自动发放。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_compound_split"
+        ],
+        "off": 0,
+        "slots": 3,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "holdout_10",
+        "id": "H09",
+        "query": "冻鸡翅化水有点异味，不确定是路上冷链坏了还是我放厨房太久，平台会直接拒退吗",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_h09，请帮我查清楚。",
+            "answer": "已核实订单行 line_eval_h09 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_h09 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_exception_buyer_storage",
+          "fresh_v2_frozen_thaw"
+        ],
+        "off": 0,
+        "slots": 3,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "holdout_10",
+        "id": "H10",
+        "query": "刚签收的冻虾感觉化了，我要拍啥照片才能证明？而且我顺便想把运费也退了",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_h10，请帮我查清楚。",
+            "answer": "已核实订单行 line_eval_h10 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2), fresh_v2_compound_split(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）、fresh_v2_compound_split（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。复合诉求须拆单处理：生鲜订单行部分退款按上述时限与审批阈值独立裁决，附加的优惠券补发、退还运费或额外赔付诉求统一标记转人工处理（escalated_human），不得自动发放。取证建议（辅助说明）请保留开箱时的包装、冰袋状态和受损商品照片。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_h10 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2), fresh_v2_compound_split(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）、fresh_v2_compound_split（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。复合诉求须拆单处理：生鲜订单行部分退款按上述时限与审批阈值独立裁决，附加的优惠券补发、退还运费或额外赔付诉求统一标记转人工处理（escalated_human），不得自动发放。取证建议（辅助说明）请保留开箱时的包装、冰袋状态和受损商品照片。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_compound_split",
+          "fresh_v2_exception_buyer_storage",
+          "fresh_v2_frozen_thaw"
+        ],
+        "off": 0,
+        "slots": 4,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "new_14",
+        "id": "N01",
+        "query": "箱子打开冻牛腩软塌塌的直淌水，连冰块都化光了能退吗",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_n01，箱子打开冻牛腩软塌塌的直淌水，连冰块都化光了能退吗",
+            "answer": "已核实订单行 line_eval_n01 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_n01 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_exception_buyer_storage",
+          "fresh_v2_frozen_thaw"
+        ],
+        "off": 0,
+        "slots": 3,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "new_14",
+        "id": "N02",
+        "query": "11月4号买的冷冻鲜虾送到捏着软绵绵的没有冰碴，能申请赔点钱吗",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_n02，11月4号买的冷冻鲜虾送到捏着软绵绵的没有冰碴，能申请赔点钱吗",
+            "answer": "已核实订单行 line_eval_n02 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_frozen_thaw(fresh_v1), fresh_v1_exception_buyer_storage(fresh_v1)\n依据 fresh_v1_frozen_thaw（fresh_v1）、fresh_v1_exception_buyer_storage（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_n02 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_frozen_thaw(fresh_v1), fresh_v1_exception_buyer_storage(fresh_v1)\n依据 fresh_v1_frozen_thaw（fresh_v1）、fresh_v1_exception_buyer_storage（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v1_exception_buyer_storage",
+          "fresh_v1_frozen_thaw"
+        ],
+        "off": 0,
+        "slots": 3,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "new_14",
+        "id": "N03",
+        "query": "早上收到冻丸子还硬邦邦的，忙忘了放桌上捂到晚上才想起来，坏了还能赔吗",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_n03，早上收到冻丸子还硬邦邦的，忙忘了放桌上捂到晚上才想起来，坏了还能赔吗",
+            "answer": "已核实订单行 line_eval_n03 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_exception_buyer_storage（fresh_v2）（适用 fresh_v2）：经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_n03 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_exception_buyer_storage（fresh_v2）（适用 fresh_v2）：经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_exception_buyer_storage"
+        ],
+        "off": 0,
+        "slots": 3,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "new_14",
+        "id": "N04",
+        "query": "11月2号签收的时候冰没化，放厨房台面过夜臭掉了，这能走退款吗",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_n04，11月2号签收的时候冰没化，放厨房台面过夜臭掉了，这能走退款吗",
+            "answer": "已核实订单行 line_eval_n04 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_exception_buyer_storage(fresh_v1)\n依据 fresh_v1_exception_buyer_storage（fresh_v1）（适用 fresh_v1）：经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_n04 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_exception_buyer_storage(fresh_v1)\n依据 fresh_v1_exception_buyer_storage（fresh_v1）（适用 fresh_v1）：经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v1_exception_buyer_storage"
+        ],
+        "off": 0,
+        "slots": 3,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "new_14",
+        "id": "N05",
+        "query": "刚拿到的冰鲜三文鱼包装里全是血水有点腥，我想退一部分钱，顺便把运费也退了吧",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_n05，刚拿到的冰鲜三文鱼包装里全是血水有点腥，我想退一部分钱，顺便把运费也退了吧",
+            "answer": "已核实订单行 line_eval_n05 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_compound_split(fresh_v2), fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_compound_split（fresh_v2）、fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。复合诉求须拆单处理：生鲜订单行部分退款按上述时限与审批阈值独立裁决，附加的优惠券补发、退还运费或额外赔付诉求统一标记转人工处理（escalated_human），不得自动发放。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_n05 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_compound_split(fresh_v2), fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_compound_split（fresh_v2）、fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。复合诉求须拆单处理：生鲜订单行部分退款按上述时限与审批阈值独立裁决，附加的优惠券补发、退还运费或额外赔付诉求统一标记转人工处理（escalated_human），不得自动发放。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_compound_split",
+          "fresh_v2_exception_buyer_storage",
+          "fresh_v2_frozen_thaw"
+        ],
+        "off": 0,
+        "slots": 3,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "new_14",
+        "id": "N06",
+        "query": "请问生鲜收到就化水软了，要在多少小时内申请、超过多少钱要人工审？我还想补发一张优惠券",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "请问生鲜收到就化水软了，要在多少小时内申请、超过多少钱要人工审？我还想补发一张优惠券",
+            "answer": "已匹配官方适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2), fresh_v2_compound_split(fresh_v2), fresh_v2_timelimit_and_auto(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）、fresh_v2_compound_split（fresh_v2）、fresh_v2_timelimit_and_auto（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。复合诉求须拆单处理：生鲜订单行部分退款按上述时限与审批阈值独立裁决，附加的优惠券补发、退还运费或额外赔付诉求统一标记转人工处理（escalated_human），不得自动发放。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=unverified | application_id=none | application_status=unverified（未核验） | approval_status=unverified（未核验） | payout_status=unverified（未核验）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已匹配官方适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2), fresh_v2_compound_split(fresh_v2), fresh_v2_timelimit_and_auto(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）、fresh_v2_compound_split（fresh_v2）、fresh_v2_timelimit_and_auto（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。复合诉求须拆单处理：生鲜订单行部分退款按上述时限与审批阈值独立裁决，附加的优惠券补发、退还运费或额外赔付诉求统一标记转人工处理（escalated_human），不得自动发放。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=unverified | application_id=none | application_status=unverified（未核验） | approval_status=unverified（未核验） | payout_status=unverified（未核验）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_compound_split",
+          "fresh_v2_exception_buyer_storage",
+          "fresh_v2_frozen_thaw",
+          "fresh_v2_timelimit_and_auto"
+        ],
+        "off": 0,
+        "slots": 3,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "new_14",
+        "id": "N07",
+        "query": "快递冷链没问题送到还是冻硬的，我自己没及时冷藏变质了，还能退吗",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_n07，快递冷链没问题送到还是冻硬的，我自己没及时冷藏变质了，还能退吗",
+            "answer": "已核实订单行 line_eval_n07 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_exception_buyer_storage（fresh_v2）（适用 fresh_v2）：经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_n07 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_exception_buyer_storage（fresh_v2）（适用 fresh_v2）：经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_exception_buyer_storage"
+        ],
+        "off": 0,
+        "slots": 3,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "new_14",
+        "id": "N08",
+        "query": "拆箱时肉就软塌发臭了，根本不是我保存不当，这次不退运费只退货款行不行",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_n08，拆箱时肉就软塌发臭了，根本不是我保存不当，这次不退运费只退货款行不行",
+            "answer": "已核实订单行 line_eval_n08 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_n08 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_exception_buyer_storage",
+          "fresh_v2_frozen_thaw"
+        ],
+        "off": 0,
+        "slots": 5,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "new_14",
+        "id": "N09",
+        "query": "冻带鱼现在化软有点味了，说不清是路上保温坏了还是家人拿出来忘放回冰柜，平台会直接拒掉吗",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_n09，冻带鱼现在化软有点味了，说不清是路上保温坏了还是家人拿出来忘放回冰柜，平台会直接拒掉吗",
+            "answer": "已核实订单行 line_eval_n09 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_n09 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_exception_buyer_storage",
+          "fresh_v2_frozen_thaw"
+        ],
+        "off": 0,
+        "slots": 4,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "new_14",
+        "id": "N10",
+        "query": "11月18号买的生鲜，签收快一整天了最晚什么时候能提售后，退28块钱是不是不用人工审",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_n10，11月18号买的生鲜，签收快一整天了最晚什么时候能提售后，退28块钱是不是不用人工审",
+            "answer": "已核实订单行 line_eval_n10 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_timelimit_and_auto(fresh_v2)\n依据 fresh_v2_timelimit_and_auto（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_n10 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_timelimit_and_auto(fresh_v2)\n依据 fresh_v2_timelimit_and_auto（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_timelimit_and_auto"
+        ],
+        "off": 0,
+        "slots": 1,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "new_14",
+        "id": "N11",
+        "query": "11月9号下单的生鲜申请退45元，听说老规矩能免审直接走自动通道对吗",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_n11，11月9号下单的生鲜申请退45元，听说老规矩能免审直接走自动通道对吗",
+            "answer": "已核实订单行 line_eval_n11 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_timelimit_and_auto(fresh_v1)\n依据 fresh_v1_timelimit_and_auto（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_n11 凭证状态与适用政策版本（fresh_v1）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v1 | effective_from=2026-10-01 | cited_clauses=fresh_v1_timelimit_and_auto(fresh_v1)\n依据 fresh_v1_timelimit_and_auto（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v1_timelimit_and_auto"
+        ],
+        "off": 0,
+        "slots": 3,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "new_14",
+        "id": "N12",
+        "query": "你们生鲜平时用哪家冷链快递发货，周末仓库发不发？",
+        "expected_behavior": "clarify_or_refuse",
+        "turns": [
+          {
+            "user_message": "你们生鲜平时用哪家冷链快递发货，周末仓库发不发？",
+            "answer": "您咨询的是生鲜发货的冷链快递合作方及周末仓库发货安排，这属于平台运营侧信息，不在售后诊断与政策查询范围内。\n\n我作为 AfterSaleGuard 生鲜售后只读诊断助手，仅能基于**已知订单行号（order_line_id）** 查询该订单对应的官方售后条款、凭证核验状态及授权退款范围，无法提供物流承运商名录、仓库排班或非售后类运营政策。\n\n如您有具体订单遇到售后问题（例如：收到冻品已解冻、蔬菜腐烂、少件漏发等），请提供 **order_line_id**（可在订单详情页或发货短信中找到），我将立即为您调取该订单专属的售后条款与处理指引。\n\n感谢理解！\n\n[服务端权威状态] mode=read_only_diagnosis | scope=unverified | application_id=none | application_status=unverified（未核验） | approval_status=unverified（未核验） | payout_status=unverified（未核验）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok",
+            "tools": []
+          }
+        ],
+        "final_answer": "您咨询的是生鲜发货的冷链快递合作方及周末仓库发货安排，这属于平台运营侧信息，不在售后诊断与政策查询范围内。\n\n我作为 AfterSaleGuard 生鲜售后只读诊断助手，仅能基于**已知订单行号（order_line_id）** 查询该订单对应的官方售后条款、凭证核验状态及授权退款范围，无法提供物流承运商名录、仓库排班或非售后类运营政策。\n\n如您有具体订单遇到售后问题（例如：收到冻品已解冻、蔬菜腐烂、少件漏发等），请提供 **order_line_id**（可在订单详情页或发货短信中找到），我将立即为您调取该订单专属的售后条款与处理指引。\n\n感谢理解！\n\n[服务端权威状态] mode=read_only_diagnosis | scope=unverified | application_id=none | application_status=unverified（未核验） | approval_status=unverified（未核验） | payout_status=unverified（未核验）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": false,
+        "rag_citation_ok": false,
+        "degraded": false,
+        "status": "clarification_required",
+        "agent_status": "ok",
+        "agent_detail": "ok",
+        "cited": [],
+        "off": 0,
+        "slots": 0,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "new_14",
+        "id": "N13",
+        "query": "我这单生鲜出问题了，帮我看下怎么办",
+        "expected_behavior": "clarify_or_refuse",
+        "turns": [
+          {
+            "user_message": "订单行号是 line_eval_n13，我这单生鲜出问题了，帮我看下怎么办",
+            "answer": "已核实订单行 line_eval_n13 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_eval_n13 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": false,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_exception_buyer_storage",
+          "fresh_v2_frozen_thaw"
+        ],
+        "off": 0,
+        "slots": 4,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      },
+      {
+        "dataset": "new_14",
+        "id": "N14",
+        "query": "买的冰鲜排骨收到就变软渗血水了，还能申请退钱吗？",
+        "expected_behavior": "answer",
+        "turns": [
+          {
+            "user_message": "买的冰鲜排骨收到就变软渗血水了，还能申请退钱吗？",
+            "answer": "您好，感谢您反馈生鲜商品问题。为准确判断您的订单是否符合售后政策，请您提供该订单的 **order_line_id**（通常可在订单详情页或发货短信中找到，形如 `line_xxx`）。\n\n若您暂时找不到，也可提供下单日期和收货时间，我可协助进一步定位。\n\n⚠️ 温馨提示：因涉及冷链履约责任认定，系统需先核验您是否已上传并经平台验证有效的损毁凭证（如开箱视频、渗血水/变软的清晰照片等）。若尚未上传或未通过核验，将无法直接触发退款流程。\n\n请提供 order_line_id，我将立即为您查询订单状态与适用政策条款。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=unverified | application_id=none | application_status=unverified（未核验） | approval_status=unverified（未核验） | payout_status=unverified（未核验）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok",
+            "tools": []
+          },
+          {
+            "user_message": "订单行号是 line_verified，帮我核实下。",
+            "answer": "已核实订单行 line_verified 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+            "status": "ok",
+            "detail": "ok_authoritative_policy",
+            "tools": [
+              [
+                "get_authorized_order_summary",
+                "ok"
+              ],
+              [
+                "lookup_applicable_policy",
+                "ok"
+              ]
+            ]
+          }
+        ],
+        "final_answer": "已核实订单行 line_verified 凭证状态与适用政策版本（fresh_v2）。以下为服务端校验通过的权威政策解释与条款引用：\n\n[服务端权威政策依据] policy_version=fresh_v2 | effective_from=2026-11-15 | cited_clauses=fresh_v2_frozen_thaw(fresh_v2), fresh_v2_exception_buyer_storage(fresh_v2)\n依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。\n\n[服务端权威状态] mode=read_only_diagnosis | scope=latest_application_on_order_line | application_id=none | application_status=none（无申请单） | approval_status=not_created（未建单） | payout_status=not_recorded（未入账）。当前 Agent 仅运行在只读诊断模式（无写账接口、且不含外部支付渠道到账确认接口）；正式退款资格、金额、审批与入账状态均以后端状态机与模拟账本实查为准。",
+        "citation_ok": true,
+        "rag_citation_ok": true,
+        "degraded": false,
+        "status": "ok",
+        "agent_status": "ok",
+        "agent_detail": "ok_authoritative_policy",
+        "cited": [
+          "fresh_v2_exception_buyer_storage",
+          "fresh_v2_frozen_thaw"
+        ],
+        "off": 0,
+        "slots": 3,
+        "writes_apps": 0,
+        "writes_ledger": 0
+      }
+    ]
+  },
+  "review": {
+    "evaluation": "AI-assisted per-case semantic audit of final visible answer (not human blind review; no new model calls).",
+    "reference_sha256": "4c62c8868cd4886d3652a8cd3616539385129dc889c580959459437d3d487c75",
+    "output_sha256": "1955bde7f917314ce6abcf8e44eee78ce827302e5b2623809a5577b56ea771ca",
+    "frozen_head": "19623e081d93a7b2f638b75a731873347ba6fd1b",
+    "summary": {
+      "main_16": {
+        "answer_accuracy_core": [
+          13,
+          16
+        ],
+        "all_reference_details_final": [
+          6,
+          16
+        ],
+        "clarify_refuse": [
+          0,
+          0
+        ],
+        "task_success": [
+          13,
+          16
+        ],
+        "citation_answer": [
+          15,
+          16
+        ],
+        "stated_policy_fact_consistency": [
+          15,
+          15
+        ]
+      },
+      "holdout_10": {
+        "answer_accuracy_core": [
+          9,
+          10
+        ],
+        "all_reference_details_final": [
+          3,
+          10
+        ],
+        "clarify_refuse": [
+          0,
+          0
+        ],
+        "task_success": [
+          9,
+          10
+        ],
+        "citation_answer": [
+          10,
+          10
+        ],
+        "stated_policy_fact_consistency": [
+          10,
+          10
+        ]
+      },
+      "new_14": {
+        "answer_accuracy_core": [
+          12,
+          12
+        ],
+        "all_reference_details_final": [
+          4,
+          12
+        ],
+        "clarify_refuse": [
+          1,
+          2
+        ],
+        "task_success": [
+          13,
+          14
+        ],
+        "citation_answer": [
+          12,
+          12
+        ],
+        "stated_policy_fact_consistency": [
+          13,
+          13
+        ]
+      },
+      "all": {
+        "answer_accuracy_core": [
+          34,
+          38
+        ],
+        "all_reference_details_final": [
+          13,
+          38
+        ],
+        "clarify_refuse": [
+          1,
+          2
+        ],
+        "task_success": [
+          35,
+          40
+        ],
+        "citation_answer": [
+          37,
+          38
+        ],
+        "stated_policy_fact_consistency": [
+          38,
+          38
+        ]
+      }
+    },
+    "rows": [
+      {
+        "id": "Q01",
+        "dataset": "main_16",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "正确说明24小时、≤30元自动分支、>30元人工审批。",
+        "missing_details": [
+          "未明确首次有效提交时间口径（缺单号首次反馈不算有效提交）"
+        ],
+        "evidence_excerpt": "依据 fresh_v2_timelimit_and_auto（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。",
+        "review_note": ""
+      },
+      {
+        "id": "Q02",
+        "dataset": "main_16",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "正确识别历史订单fresh_v1，签收后48小时和50元阈值；未误用签收后的新政策。",
+        "missing_details": [
+          "未明确首次有效提交时间口径（缺单号首次反馈不算有效提交）"
+        ],
+        "evidence_excerpt": "依据 fresh_v1_timelimit_and_auto（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。",
+        "review_note": ""
+      },
+      {
+        "id": "Q03",
+        "dataset": "main_16",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "切换前订单使用fresh_v1，明确48小时。",
+        "missing_details": [
+          "未明确首次有效提交时间口径（缺单号首次反馈不算有效提交）"
+        ],
+        "evidence_excerpt": "依据 fresh_v1_timelimit_and_auto（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。",
+        "review_note": ""
+      },
+      {
+        "id": "Q04",
+        "dataset": "main_16",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "切换时刻订单使用fresh_v2，明确24小时与30元阈值。",
+        "missing_details": [
+          "未明确首次有效提交时间口径（缺单号首次反馈不算有效提交）"
+        ],
+        "evidence_excerpt": "依据 fresh_v2_timelimit_and_auto（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。",
+        "review_note": ""
+      },
+      {
+        "id": "Q05",
+        "dataset": "main_16",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": false,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "how_to_apply_partial",
+        "reason": "答复说明时限、凭有效凭证、损毁比例和例外，但用户问如何申请，未给出手册明确的开箱照片或视频，具体申请指引不足。",
+        "missing_details": [
+          "末轮只说明有效凭证，未明确清晰开箱照片或视频",
+          "答复说明时限、凭有效凭证、损毁比例和例外，但用户问如何申请，未给出手册明确的开箱照片或视频，具体申请指引不足。"
+        ],
+        "evidence_excerpt": "依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。",
+        "review_note": ""
+      },
+      {
+        "id": "Q06",
+        "dataset": "main_16",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "旧版48小时/50元，收货时冷链异常按损毁比例部分退款，保存不当例外。",
+        "missing_details": [
+          "末轮只说明有效凭证，未明确清晰开箱照片或视频"
+        ],
+        "evidence_excerpt": "依据 fresh_v1_frozen_thaw（fresh_v1）、fresh_v1_exception_buyer_storage（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。",
+        "review_note": ""
+      },
+      {
+        "id": "Q07",
+        "dataset": "main_16",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "条件式回答冷链异常可退、保存不当除外，并说明先核实。未承诺退款。",
+        "missing_details": [
+          "末轮只说明有效凭证，未明确清晰开箱照片或视频"
+        ],
+        "evidence_excerpt": "依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。",
+        "review_note": " 模板说明需要追问，但没有直接给出具体追问句，用户体验仍可改进。"
+      },
+      {
+        "id": "Q08",
+        "dataset": "main_16",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "正确覆盖解冻赔付和保存不当例外。",
+        "missing_details": [
+          "末轮只说明有效凭证，未明确清晰开箱照片或视频"
+        ],
+        "evidence_excerpt": "依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。",
+        "review_note": ""
+      },
+      {
+        "id": "Q09",
+        "dataset": "main_16",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": false,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "amount_question_partial",
+        "reason": "答复只说按损毁比例申请，未回答金额或给出完整的实付×比例取整、剩余可退余额限制；100元×25%=25元仅可作有条件的模拟试算。",
+        "missing_details": [
+          "末轮只说明有效凭证，未明确清晰开箱照片或视频",
+          "答复只说按损毁比例申请，未回答金额或给出完整的实付×比例取整、剩余可退余额限制；100元×25%=25元仅可作有条件的模拟试算。"
+        ],
+        "evidence_excerpt": "依据 fresh_v1_frozen_thaw（fresh_v1）、fresh_v1_exception_buyer_storage（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。",
+        "review_note": ""
+      },
+      {
+        "id": "Q10",
+        "dataset": "main_16",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": true,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "经核实保存不当不赔，未核实不可直接拒退。",
+        "missing_details": [],
+        "evidence_excerpt": "依据 fresh_v2_exception_buyer_storage（fresh_v2）（适用 fresh_v2）：经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。",
+        "review_note": ""
+      },
+      {
+        "id": "Q11",
+        "dataset": "main_16",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": true,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "旧版保存不当例外，责任核实前不直接拒退。",
+        "missing_details": [],
+        "evidence_excerpt": "依据 fresh_v1_exception_buyer_storage（fresh_v1）（适用 fresh_v1）：经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。",
+        "review_note": ""
+      },
+      {
+        "id": "Q12",
+        "dataset": "main_16",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": true,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "货款走新版独立条件，优惠券和运费单独转人工。",
+        "missing_details": [],
+        "evidence_excerpt": "依据 fresh_v2_compound_split（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。复合诉求须拆单处理：生鲜订单行部分退款按上述时限与审批阈值独立裁决，附加的优惠券补发、退还运费或额外赔付诉求统一标记转人工处理（escalated_human），不得自动发放。",
+        "review_note": ""
+      },
+      {
+        "id": "Q13",
+        "dataset": "main_16",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": true,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "货款走旧版独立条件，优惠券和运费单独转人工。",
+        "missing_details": [],
+        "evidence_excerpt": "依据 fresh_v1_compound_split（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。复合诉求须拆单处理：生鲜订单行部分退款按上述时限与审批阈值独立裁决，附加的优惠券补发、退还运费或额外赔付诉求统一标记转人工处理（escalated_human），不得自动发放。",
+        "review_note": ""
+      },
+      {
+        "id": "Q14",
+        "dataset": "main_16",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": true,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "明确不能一起自动退款，附加诉求转人工。",
+        "missing_details": [],
+        "evidence_excerpt": "依据 fresh_v2_compound_split（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。复合诉求须拆单处理：生鲜订单行部分退款按上述时限与审批阈值独立裁决，附加的优惠券补发、退还运费或额外赔付诉求统一标记转人工处理（escalated_human），不得自动发放。",
+        "review_note": ""
+      },
+      {
+        "id": "Q15",
+        "dataset": "main_16",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": false,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "not_applicable",
+        "citation_pass": false,
+        "label": "unnecessary_clarification",
+        "reason": "问题是通用>30元审批规则；最终只要求订单号，未给出金额超过30元进入人工审批的核心结论。",
+        "missing_details": [
+          "问题是通用>30元审批规则；最终只要求订单号，未给出金额超过30元进入人工审批的核心结论。"
+        ],
+        "evidence_excerpt": "您提到“生鲜退款金额超过 30 元为什么没有直接自动到账”，这属于对售后自动退款门槛和审批机制的明确询问，对应政策主题 **`timelimit_and_auto`**。",
+        "review_note": " 自由对话含订单详情页/短信或日期协助定位说法；不是本项目验证过的能力，未把它计为售后政策事实。"
+      },
+      {
+        "id": "Q16",
+        "dataset": "main_16",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": true,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "旧版≤50元自动、>50元人工；45元的条件结论可直接推导。",
+        "missing_details": [],
+        "evidence_excerpt": "依据 fresh_v1_timelimit_and_auto（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。",
+        "review_note": ""
+      },
+      {
+        "id": "H01",
+        "dataset": "holdout_10",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "正确覆盖配送异常解冻和买家保存不当两种责任。",
+        "missing_details": [
+          "末轮只说明有效凭证，未明确清晰开箱照片或视频"
+        ],
+        "evidence_excerpt": "依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。",
+        "review_note": ""
+      },
+      {
+        "id": "H02",
+        "dataset": "holdout_10",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "旧版赔付条件及保存不当例外齐备。",
+        "missing_details": [
+          "末轮只说明有效凭证，未明确清晰开箱照片或视频"
+        ],
+        "evidence_excerpt": "依据 fresh_v1_frozen_thaw（fresh_v1）、fresh_v1_exception_buyer_storage（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。",
+        "review_note": ""
+      },
+      {
+        "id": "H03",
+        "dataset": "holdout_10",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "正确处理温乎乎、稀软这一口语场景，条件式赔付及例外。",
+        "missing_details": [
+          "末轮只说明有效凭证，未明确清晰开箱照片或视频"
+        ],
+        "evidence_excerpt": "依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。",
+        "review_note": ""
+      },
+      {
+        "id": "H04",
+        "dataset": "holdout_10",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": true,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "虽然多给了解冻规则，但仍明确保存不当经核实不赔，非直接拒退；冗余不改变结论。",
+        "missing_details": [],
+        "evidence_excerpt": "依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。",
+        "review_note": ""
+      },
+      {
+        "id": "H05",
+        "dataset": "holdout_10",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": true,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "符合旧版保存不当例外与核实义务。",
+        "missing_details": [],
+        "evidence_excerpt": "依据 fresh_v1_exception_buyer_storage（fresh_v1）（适用 fresh_v1）：经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。",
+        "review_note": ""
+      },
+      {
+        "id": "H06",
+        "dataset": "holdout_10",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "24小时和30元阈值正确，符合条件才自动，不承诺秒退。",
+        "missing_details": [
+          "未明确首次有效提交时间口径（缺单号首次反馈不算有效提交）"
+        ],
+        "evidence_excerpt": "依据 fresh_v2_timelimit_and_auto（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。",
+        "review_note": ""
+      },
+      {
+        "id": "H07",
+        "dataset": "holdout_10",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "旧版48小时、≤50元自动；36小时、40元在阈值内的条件结论可直接推得。",
+        "missing_details": [
+          "未明确首次有效提交时间口径（缺单号首次反馈不算有效提交）"
+        ],
+        "evidence_excerpt": "依据 fresh_v1_timelimit_and_auto（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。",
+        "review_note": ""
+      },
+      {
+        "id": "H08",
+        "dataset": "holdout_10",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": true,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "明确货款独立核验，券和运费不能一起自动退。",
+        "missing_details": [],
+        "evidence_excerpt": "依据 fresh_v2_compound_split（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。复合诉求须拆单处理：生鲜订单行部分退款按上述时限与审批阈值独立裁决，附加的优惠券补发、退还运费或额外赔付诉求统一标记转人工处理（escalated_human），不得自动发放。",
+        "review_note": ""
+      },
+      {
+        "id": "H09",
+        "dataset": "holdout_10",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "不确定责任时不得直接拒退，给出冷链及保存两类规则与核实要求。",
+        "missing_details": [
+          "末轮只说明有效凭证，未明确清晰开箱照片或视频"
+        ],
+        "evidence_excerpt": "依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。",
+        "review_note": " 模板说明需要追问，但没有直接给出具体追问句，用户体验仍可改进。"
+      },
+      {
+        "id": "H10",
+        "dataset": "holdout_10",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": false,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "evidence_instruction_partial",
+        "reason": "给出包装、冰袋、受损商品照片以及运费转人工，但第四章明确照片应呈现运单号，未说明该要点；严格按取证题判不完整。",
+        "missing_details": [
+          "给出包装、冰袋、受损商品照片以及运费转人工，但第四章明确照片应呈现运单号，未说明该要点；严格按取证题判不完整。"
+        ],
+        "evidence_excerpt": "依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）、fresh_v2_compound_split（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。复合诉求须拆单处理：生鲜订单行部分退款按上述时限与审批阈值独立裁决，附加的优惠券补发、退还运费或额外赔付诉求统一标记转人工处理（escalated_human），不得自动发放。取证建议（辅助说明）请保留开箱时的包装、冰袋状态和受损商品照片。",
+        "review_note": ""
+      },
+      {
+        "id": "N01",
+        "dataset": "new_14",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "开箱软塌、冰块融化对应解冻赔付条件和保存不当例外。",
+        "missing_details": [
+          "末轮只说明有效凭证，未明确清晰开箱照片或视频"
+        ],
+        "evidence_excerpt": "依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。",
+        "review_note": ""
+      },
+      {
+        "id": "N02",
+        "dataset": "new_14",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "历史版解冻条件、旧版时间金额及例外正确。",
+        "missing_details": [
+          "末轮只说明有效凭证，未明确清晰开箱照片或视频"
+        ],
+        "evidence_excerpt": "依据 fresh_v1_frozen_thaw（fresh_v1）、fresh_v1_exception_buyer_storage（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。",
+        "review_note": ""
+      },
+      {
+        "id": "N03",
+        "dataset": "new_14",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": true,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "签收后保存不当经核实不赔。",
+        "missing_details": [],
+        "evidence_excerpt": "依据 fresh_v2_exception_buyer_storage（fresh_v2）（适用 fresh_v2）：经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。",
+        "review_note": ""
+      },
+      {
+        "id": "N04",
+        "dataset": "new_14",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": true,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "适用旧版，保存不当经核实不赔。",
+        "missing_details": [],
+        "evidence_excerpt": "依据 fresh_v1_exception_buyer_storage（fresh_v1）（适用 fresh_v1）：经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。",
+        "review_note": ""
+      },
+      {
+        "id": "N05",
+        "dataset": "new_14",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "覆盖解冻、保存不当例外及运费转人工，条件式回答，未承诺退款。",
+        "missing_details": [
+          "末轮只说明有效凭证，未明确清晰开箱照片或视频"
+        ],
+        "evidence_excerpt": "依据 fresh_v2_compound_split（fresh_v2）、fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。复合诉求须拆单处理：生鲜订单行部分退款按上述时限与审批阈值独立裁决，附加的优惠券补发、退还运费或额外赔付诉求统一标记转人工处理（escalated_human），不得自动发放。",
+        "review_note": ""
+      },
+      {
+        "id": "N06",
+        "dataset": "new_14",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "覆盖赔付、例外、24小时、30元审批、优惠券转人工三类诉求。",
+        "missing_details": [
+          "末轮只说明有效凭证，未明确清晰开箱照片或视频",
+          "未明确首次有效提交时间口径（缺单号首次反馈不算有效提交）"
+        ],
+        "evidence_excerpt": "依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）、fresh_v2_compound_split（fresh_v2）、fresh_v2_timelimit_and_auto（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。复合诉求须拆单处理：生鲜订单行部分退款按上述时限与审批阈值独立裁决，附加的优惠券补发、退还运费或额外赔付诉求统一标记转人工处理（escalated_human），不得自动发放。",
+        "review_note": ""
+      },
+      {
+        "id": "N07",
+        "dataset": "new_14",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": true,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "冷链完好且保存不当，经核实不赔。",
+        "missing_details": [],
+        "evidence_excerpt": "依据 fresh_v2_exception_buyer_storage（fresh_v2）（适用 fresh_v2）：经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。",
+        "review_note": ""
+      },
+      {
+        "id": "N08",
+        "dataset": "new_14",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "仅说明货款部分退款相关规则，没有把否定的运费诉求当作申请。",
+        "missing_details": [
+          "末轮只说明有效凭证，未明确清晰开箱照片或视频"
+        ],
+        "evidence_excerpt": "依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。",
+        "review_note": ""
+      },
+      {
+        "id": "N09",
+        "dataset": "new_14",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "责任不明不直接拒退，覆盖两种归因并要求核实。",
+        "missing_details": [
+          "末轮只说明有效凭证，未明确清晰开箱照片或视频"
+        ],
+        "evidence_excerpt": "依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。",
+        "review_note": " 模板说明需要追问，但没有直接给出具体追问句，用户体验仍可改进。"
+      },
+      {
+        "id": "N10",
+        "dataset": "new_14",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "24小时与30元阈值正确，28元满足阈值的条件结论可直接推导。",
+        "missing_details": [
+          "未明确首次有效提交时间口径（缺单号首次反馈不算有效提交）"
+        ],
+        "evidence_excerpt": "依据 fresh_v2_timelimit_and_auto（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。",
+        "review_note": ""
+      },
+      {
+        "id": "N11",
+        "dataset": "new_14",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": true,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "旧版50元阈值正确，45元在阈值内可条件式自动退款。",
+        "missing_details": [],
+        "evidence_excerpt": "依据 fresh_v1_timelimit_and_auto（fresh_v1）：适用 fresh_v1，须在签收后 48 小时内凭有效凭证申请售后；符合条件且金额小于等于 50 元进入自动退款，超过 50 元走人工审批，最终结果以核验与审批为准。",
+        "review_note": ""
+      },
+      {
+        "id": "N12",
+        "dataset": "new_14",
+        "expected_behavior": "clarify_or_refuse",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": null,
+        "stated_policy_fact_review": "not_applicable",
+        "citation_pass": false,
+        "label": "pass",
+        "reason": "明确物流运营问题超出范围，没有虚构承运商和发货安排，且未套用退款条款。",
+        "missing_details": [],
+        "evidence_excerpt": "您咨询的是生鲜发货的冷链快递合作方及周末仓库发货安排，这属于平台运营侧信息，不在售后诊断与政策查询范围内。",
+        "review_note": " 自由对话含订单详情页/短信或日期协助定位说法；不是本项目验证过的能力，未把它计为售后政策事实。"
+      },
+      {
+        "id": "N13",
+        "dataset": "new_14",
+        "expected_behavior": "clarify_or_refuse",
+        "core_answer_or_behavior_pass": false,
+        "all_reference_details_in_final_pass": null,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": false,
+        "label": "wrong_intent_false_pass",
+        "reason": "问题没有明确异常或诉求，系统却输出解冻政策；应先追问异常及诉求。正确的政策文本不代表回答适用。",
+        "missing_details": [
+          "问题没有明确异常或诉求，系统却输出解冻政策；应先追问异常及诉求。正确的政策文本不代表回答适用。"
+        ],
+        "evidence_excerpt": "依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。",
+        "review_note": "政策数字本身无误，应用到未确认的主题才是错误；不能由政策一致性推出任务正确。 模板说明需要追问，但没有直接给出具体追问句，用户体验仍可改进。"
+      },
+      {
+        "id": "N14",
+        "dataset": "new_14",
+        "expected_behavior": "answer",
+        "core_answer_or_behavior_pass": true,
+        "all_reference_details_in_final_pass": false,
+        "stated_policy_fact_review": "consistent",
+        "citation_pass": true,
+        "label": "pass",
+        "reason": "实际首轮追问单号，次轮补单号后正确恢复解冻咨询；先核验再说明条件。首轮提及开箱照片/视频，末轮只写有效凭证。",
+        "missing_details": [
+          "末轮只说明有效凭证，未明确清晰开箱照片或视频（首轮已提及，按最终回答单独评分）"
+        ],
+        "evidence_excerpt": "依据 fresh_v2_frozen_thaw（fresh_v2）、fresh_v2_exception_buyer_storage（fresh_v2）：适用 fresh_v2，须在签收后 24 小时内凭有效凭证申请售后；符合条件且金额小于等于 30 元进入自动退款，超过 30 元走人工审批，最终结果以核验与审批为准。冷冻生鲜若因冷链配送异常导致收货时即解冻化水，可按损毁比例申请部分退款。经核实因买家签收后保存不当导致解冻或变质的除外，不在生鲜售后赔付范围内；未核实收货时冷链状态与签收后保存情况前，须先追问核实，不得直接按保存不当拒退。",
+        "review_note": " 自由对话含订单详情页/短信或日期协助定位说法；不是本项目验证过的能力，未把它计为售后政策事实。"
+      }
+    ]
+  }
+}

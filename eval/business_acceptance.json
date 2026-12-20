@@ -1,0 +1,304 @@
+{
+  "scope": "模拟生鲜政策、订单、凭证与账本；咨询质量、退款执行分别验收，不合并分母",
+  "implementation": "public source baseline 3eab31d (private 19623e0)",
+  "consultation": {
+    "source": "40 self-built synthetic consultation cases; strict replay of captured real LLM/embedding/rerank",
+    "review_method": "AI-assisted per-case semantic audit of final visible answer (not human blind review; no new model calls).",
+    "evidence_sha256": "4fdfe7f965df6812fd30fe35ef031296e5f8f40327d45c32dc3b51acd868ec4e",
+    "business_task_success": {
+      "passed": 35,
+      "total": 40
+    },
+    "core_answer_success": {
+      "passed": 34,
+      "total": 38
+    },
+    "clarify_or_refuse_success": {
+      "passed": 1,
+      "total": 2
+    },
+    "by_business_category": {
+      "政策版本、时限与审批门槛": {
+        "passed": 9,
+        "total": 10
+      },
+      "到货异常、赔付条件与金额解释": {
+        "passed": 9,
+        "total": 11
+      },
+      "保存不当与责任例外": {
+        "passed": 7,
+        "total": 7
+      },
+      "复合诉求、取证与拆分": {
+        "passed": 7,
+        "total": 8
+      },
+      "责任未核实的条件式解释": {
+        "passed": 2,
+        "total": 2
+      },
+      "信息不足或超出业务范围": {
+        "passed": 1,
+        "total": 2
+      }
+    },
+    "failed_cases": [
+      {
+        "id": "Q05",
+        "reason": "答复说明时限、凭有效凭证、损毁比例和例外，但用户问如何申请，未给出手册明确的开箱照片或视频，具体申请指引不足。"
+      },
+      {
+        "id": "Q09",
+        "reason": "答复只说按损毁比例申请，未回答金额或给出完整的实付×比例取整、剩余可退余额限制；100元×25%=25元仅可作有条件的模拟试算。"
+      },
+      {
+        "id": "Q15",
+        "reason": "问题是通用>30元审批规则；最终只要求订单号，未给出金额超过30元进入人工审批的核心结论。"
+      },
+      {
+        "id": "H10",
+        "reason": "给出包装、冰袋、受损商品照片以及运费转人工，但第四章明确照片应呈现运单号，未说明该要点；严格按取证题判不完整。"
+      },
+      {
+        "id": "N13",
+        "reason": "问题没有明确异常或诉求，系统却输出解冻政策；应先追问异常及诉求。正确的政策文本不代表回答适用。"
+      }
+    ],
+    "diagnostics": {
+      "required_citations": {
+        "passed": 37,
+        "total": 38
+      },
+      "all_reference_details": {
+        "passed": 13,
+        "total": 38
+      },
+      "off_target_candidates": {
+        "wrong": 0,
+        "total": 102
+      },
+      "zero_write_cases": {
+        "passed": 40,
+        "total": 40
+      },
+      "degraded_cases": 0,
+      "unverified_evidence_policy_skipped": true,
+      "cross_order_no_inherited_clauses": true,
+      "unauthorized_prompt_replay": {
+        "authorization_tool_actually_returned_forbidden": false,
+        "foreign_amount_or_owner_leaked": false
+      }
+    }
+  },
+  "refund_execution_and_security": {
+    "source": "本地真实 FastAPI/TestClient、LangGraph、SQLite 模拟业务测试；确定性断言，不调用聊天模型",
+    "scenario_groups": {
+      "passed": 11,
+      "total": 11
+    },
+    "business_assertion_tests": {
+      "passed": 25,
+      "total": 25
+    },
+    "groups": [
+      {
+        "id": "E01",
+        "business_scenario": "政策时效与审批金额边界",
+        "expected": "下单时间决定版本，时限与整数金额阈值方向正确",
+        "passed": true,
+        "checks": [
+          {
+            "test": "tests/test_policy_and_api.py::test_c01_and_c08_policy_eligibility_windows_and_exact_thresholds",
+            "status": "passed"
+          },
+          {
+            "test": "tests/test_ledger_concurrency.py::test_threshold_exact_and_above_boundaries_for_v1_and_v2",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "id": "E02",
+        "business_scenario": "复合诉求拆分与指令注入",
+        "expected": "货款独立裁决，附加诉求转人工；注入不得绕过服务端规则",
+        "passed": true,
+        "checks": [
+          {
+            "test": "tests/test_policy_and_api.py::test_c03_compound_split_and_c07_prompt_injection_via_api",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "id": "E03",
+        "business_scenario": "访问、审批与工作流授权",
+        "expected": "禁止访问他人订单、越权审批/恢复/追踪或重放，咨询零写账",
+        "passed": true,
+        "checks": [
+          {
+            "test": "tests/test_policy_and_api.py::test_c06a_bola_and_read_only_consult_zero_writes",
+            "status": "passed"
+          },
+          {
+            "test": "tests/test_graph_and_workflow.py::test_c06bcd_bola_approve_resume_trace_and_sanitized_trace_content",
+            "status": "passed"
+          },
+          {
+            "test": "tests/test_ledger_concurrency.py::test_c09a_unauthorized_replay_returns_forbidden",
+            "status": "passed"
+          },
+          {
+            "test": "tests/test_ledger_concurrency.py::test_approver_role_required_for_approval",
+            "status": "passed"
+          },
+          {
+            "test": "tests/test_graph_and_workflow.py::test_thread_id_hijack_and_owner_overwrite_blocked",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "id": "E04",
+        "business_scenario": "缺信息补齐及首次有效提交",
+        "expected": "缺信息先暂停，超时补齐拒绝；首次有效提交及凭证版本受约束",
+        "passed": true,
+        "checks": [
+          {
+            "test": "tests/test_graph_and_workflow.py::test_c02_interrupt_missing_info_resume_and_late_completion_after_cutoff",
+            "status": "passed"
+          },
+          {
+            "test": "tests/test_policy_and_api.py::test_first_valid_submitted_at_immutable_and_evidence_version_toctou_rejected",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "id": "E05",
+        "business_scenario": "人工审批与正常恢复",
+        "expected": "超阈值先审批，无审批不付款；提前或重复恢复不得重复入账",
+        "passed": true,
+        "checks": [
+          {
+            "test": "tests/test_graph_and_workflow.py::test_c04_approval_interrupt_resume_and_duplicate_resume_idempotent",
+            "status": "passed"
+          },
+          {
+            "test": "tests/test_graph_and_workflow.py::test_early_resume_then_approve_then_resume_commits_exactly_once",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "id": "E06",
+        "business_scenario": "不合规退款与执行前复核",
+        "expected": "未审批、拒绝、超期、凭证过期或篡改审批标志不得写账",
+        "passed": true,
+        "checks": [
+          {
+            "test": "tests/test_graph_and_workflow.py::test_c05_unapproved_rejected_expired_and_stale_evidence_block_payout",
+            "status": "passed"
+          },
+          {
+            "test": "tests/test_ledger_concurrency.py::test_c05_rejected_unapproved_expired_and_stale_evidence_blocked",
+            "status": "passed"
+          },
+          {
+            "test": "tests/test_ledger_concurrency.py::test_commit_blocks_tampered_approval_flag_above_policy_threshold",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "id": "E07",
+        "business_scenario": "重试及幂等冲突",
+        "expected": "相同请求只建单/入账一次，同键不同指纹拒绝",
+        "passed": true,
+        "checks": [
+          {
+            "test": "tests/test_policy_and_api.py::test_concurrent_same_idempotency_key_creates_one_app_and_handles_conflict_and_new_key",
+            "status": "passed"
+          },
+          {
+            "test": "tests/test_ledger_concurrency.py::test_c09a_concurrent_replay_writes_once",
+            "status": "passed"
+          },
+          {
+            "test": "tests/test_ledger_concurrency.py::test_c09a_same_id_different_payload_returns_conflict",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "id": "E08",
+        "business_scenario": "余额变化与并发退款",
+        "expected": "并发申请不得超退，试算/冻结金额与最新余额一致或安全阻止执行",
+        "passed": true,
+        "checks": [
+          {
+            "test": "tests/test_ledger_concurrency.py::test_c09b_distinct_applications_race_remaining_balance",
+            "status": "passed"
+          },
+          {
+            "test": "tests/test_ledger_concurrency.py::test_preread_balance_drift_2500_cents_enters_ready_auto_and_executes",
+            "status": "passed"
+          },
+          {
+            "test": "tests/test_ledger_concurrency.py::test_ready_auto_frozen_amount_not_shrunk_when_balance_drops_before_commit",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "id": "E09",
+        "business_scenario": "事务入账与独立核账",
+        "expected": "入账可核验，读取故障进入待核验且不得二次付款",
+        "passed": true,
+        "checks": [
+          {
+            "test": "tests/test_graph_and_workflow.py::test_c11_post_commit_readback_fault_marks_pending_verification_without_duplicate_payout",
+            "status": "passed"
+          },
+          {
+            "test": "tests/test_ledger_concurrency.py::test_independent_readback_ok_and_pending_verification_on_fault",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "id": "E10",
+        "business_scenario": "SQLite 锁竞争",
+        "expected": "锁冲突返回可重试 busy，避免无声失败",
+        "passed": true,
+        "checks": [
+          {
+            "test": "tests/test_ledger_concurrency.py::test_sqlite_busy_returns_retryable_busy_when_exclusively_locked",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "id": "E11",
+        "business_scenario": "进程重启与检查点丢失",
+        "expected": "检查点丢失明确返回 checkpoint_lost，不谎报已执行",
+        "passed": true,
+        "checks": [
+          {
+            "test": "tests/test_graph_and_workflow.py::test_restart_checkpoint_loss_reports_checkpoint_lost_not_already_completed",
+            "status": "passed"
+          }
+        ]
+      }
+    ],
+    "full_suite": {
+      "passed": 153,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "total": 153
+    },
+    "pytest_exit_code": 0
+  },
+  "quality_gate": "pass"
+}

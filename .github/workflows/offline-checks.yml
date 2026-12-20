@@ -20,11 +20,5 @@ jobs:
           python-version: '3.14'
       - name: Install dependencies
         run: python -m pip install -e '.[dev]'
-      - name: Run offline tests
-        run: env -u DASHSCOPE_API_KEY python -m pytest -q
-      - name: Replay RAG evaluation
-        run: env -u DASHSCOPE_API_KEY python scripts/run_rag_eval.py
-      - name: Replay structured topic evaluation
-        run: |
-          env -u DASHSCOPE_API_KEY python scripts/eval_structured_topic_routing.py --mode model_strict
-          env -u DASHSCOPE_API_KEY python scripts/eval_structured_topic_routing.py --mode rule_only
+      - name: Verify frozen business acceptance
+        run: env -u DASHSCOPE_API_KEY python scripts/evaluate.py --verify
