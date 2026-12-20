@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import replace
 from pathlib import Path
 
@@ -72,6 +73,40 @@ def test_snapshot_clients_enforce_full_sent_text_hash_and_metadata_validation(tm
         SnapshotEmbedder(bad_dim_path)
 
 
+
+def _assert_report_replay_matches(expected: str, actual: str) -> None:
+    """Require exact report structure; tolerate only tiny Dense score rounding drift."""
+    expected_lines = expected.splitlines(keepends=True)
+    actual_lines = actual.splitlines(keepends=True)
+    assert len(expected_lines) == len(actual_lines), "Report line count changed"
+    dense_heading = False
+    in_dense = False
+    row = re.compile(r"^(\s*\d+  \S+  )(-?\d+\.\d{8})(\n?)$")
+    for line_number, (want, got) in enumerate(zip(expected_lines, actual_lines, strict=True), 1):
+        if in_dense and want.strip() != "~~~":
+            left = row.fullmatch(want)
+            right = row.fullmatch(got)
+            assert left and right, f"Dense row format changed on line {line_number}"
+            # Ranking, child ID, whitespace and newline must remain exactly equal.
+            assert left.group(1, 3) == right.group(1, 3), f"Dense rank/ID changed on line {line_number}"
+            assert float(right[2]) == pytest.approx(float(left[2]), rel=0, abs=1e-6), (
+                f"Dense score drift exceeds 1e-6 on line {line_number}"
+            )
+            continue
+        # All non-Dense lines (including BM25/RRF/Rerank, citations, text and metrics)
+        # are still checked byte-for-byte, including line endings.
+        assert want == got, f"Report text changed on line {line_number}"
+        if want.strip() == "**dense**":
+            dense_heading = True
+        elif dense_heading and want.strip() == "~~~text":
+            in_dense = True
+            dense_heading = False
+        elif in_dense and want.strip() == "~~~":
+            in_dense = False
+        elif dense_heading and want.strip():
+            dense_heading = False
+    assert not in_dense, "Unclosed Dense score block"
+
 def test_unified_report_and_all_sixteen_replay(monkeypatch):
     monkeypatch.delenv("DASHSCOPE_API_KEY", raising=False)
     monkeypatch.syspath_prepend(str(REPO_ROOT / "scripts"))
@@ -112,7 +147,23 @@ def test_unified_report_and_all_sixteen_replay(monkeypatch):
         if "Q05" <= r["id"] <= "Q09":
             assert r["gates"][0]["expanded"].count(r["version"] + "_exception_buyer_storage") == 1
             assert "未核实" in r["answer"] and "冷链" in r["answer"]
-    assert REPORT.read_text() == render(rows, engine.embedder.data["live_ms"])
+    _assert_report_replay_matches(REPORT.read_text(), render(rows, engine.embedder.data["live_ms"]))
+    # Exercise the tolerance boundary: tiny numeric drift is allowed only in Dense
+    # rows; changed rank/id, non-Dense score, report text, or large drift must fail.
+    example = "**dense**\n\n~~~text\n 1  clause#001  0.70000000\n~~~\n引用 clause\n"
+    _assert_report_replay_matches(example, example.replace("0.70000000", "0.70000010"))
+    for changed in (
+        example.replace("0.70000000", "0.70000200"),
+        example.replace(" 1  clause#001", " 2  clause#001"),
+        example.replace("clause#001", "clause#002"),
+        example.replace("引用 clause", "引用 other"),
+        example.replace("**dense**", "**bm25**"),
+    ):
+        with pytest.raises(AssertionError):
+            _assert_report_replay_matches(example, changed)
+    bm25_example = example.replace("**dense**", "**bm25**")
+    with pytest.raises(AssertionError):
+        _assert_report_replay_matches(bm25_example, bm25_example.replace("0.70000000", "0.70000010"))
     demo = PolicyRAG(mode="demo")
     for item in items:
         answer = demo.ask(request_for(item))

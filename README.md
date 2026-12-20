@@ -78,7 +78,7 @@ python scripts/eval_structured_topic_routing.py --mode model_strict
 python scripts/eval_structured_topic_routing.py --mode rule_only
 ```
 
-严格模式使用真实模型调用的已冻结快照，不会发起付费调用。公开版提供 [GitHub Actions 离线检查配置](.github/workflows/offline-checks.yml)。缺失或不匹配时直接报错，不把降级结果计入正式评测。
+严格模式使用真实模型调用的已冻结快照，不会发起付费调用。公开版提供 [GitHub Actions 离线检查配置](.github/workflows/offline-checks.yml)。 跨平台回放仍严格检查排名、条款 ID、引用、文本和统计结果；仅 Dense 余弦分数允许绝对误差 ≤ 1e-6，以兼容不同 NumPy/BLAS 实现的浮点舍入。原始评测集、快照与历史报告不变。缺失或不匹配时直接报错，不把降级结果计入正式评测。
 
 ### 查询政策（可离线执行）
 
